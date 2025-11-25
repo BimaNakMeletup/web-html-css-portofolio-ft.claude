@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ronaldo Nazário - Fenomena | Portofolio JimBond</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Palet Warna R9: Hijau/Oranye/Emas (Fenomena) */
+        :root {
+            --color-dark: #0F0F0F;
+            --color-card-bg: #1A1A1A;
+            --color-light: #F0F0F0;
+            --color-primary-accent: #FF5733; /* Merah Oranye (Eksplosif) */
+            --color-secondary-accent: #DAA520; /* Goldenrod (Emas Kusam) */
+            --color-text-subtle: #A0A0A0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--color-dark);
+            color: var(--color-light);
+            line-height: 1.7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 950px;
+            background: var(--color-card-bg);
+            border-radius: 15px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+
+        /* --- BACK BUTTON MINIMAL --- */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--color-secondary-accent);
+            color: var(--color-dark);
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 40px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(218, 165, 32, 0.5);
+        }
+
+        .back-button:hover {
+            background-color: var(--color-primary-accent);
+            color: var(--color-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 87, 51, 0.6);
+        }
+
+        /* --- HEADER PROFILE --- */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed var(--color-text-subtle);
+        }
+
+        .profile-header img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--color-primary-accent);
+            box-shadow: 0 0 20px rgba(255, 87, 51, 0.7);
+        }
+
+        .profile-info h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 4rem;
+            text-transform: uppercase;
+            color: var(--color-light);
+            text-shadow: 2px 2px var(--color-primary-accent);
+            line-height: 1.1;
+        }
+
+        .profile-info p {
+            font-size: 1.5rem;
+            color: var(--color-secondary-accent);
+            margin-top: 5px;
+        }
+
+        /* --- SECTION TITLE --- */
+        h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.8rem;
+            color: var(--color-primary-accent);
+            margin-top: 50px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            border-left: 5px solid var(--color-secondary-accent);
+            padding-left: 15px;
+        }
+
+        /* --- HIGHLIGHT STATS GRID --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background: #252525;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-bottom: 3px solid var(--color-secondary-accent);
+        }
+
+        .stat-card .value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-secondary-accent);
+        }
+
+        .stat-card .label {
+            font-size: 0.95rem;
+            color: var(--color-text-subtle);
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        /* --- CAREER BLOCKS (Gaya Horizontal Data) --- */
+        .career-block {
+            background: #202020;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-right: 5px solid var(--color-primary-accent);
+            transition: background 0.3s ease;
+        }
+
+        .career-block:hover {
+            background: #2A2A2A;
+        }
+
+        .club-name {
+            font-size: 1.4rem;
+            color: var(--color-light);
+            font-weight: 600;
+        }
+
+        .club-details {
+            text-align: right;
+            font-size: 0.95rem;
+            color: var(--color-text-subtle);
+        }
+        
+        .club-details strong {
+            color: var(--color-secondary-accent);
+        }
+
+        /* --- KUTIPAN KHUSUS --- */
+        blockquote {
+            background: rgba(255, 87, 51, 0.1);
+            border-left: 5px solid var(--color-primary-accent);
+            padding: 25px;
+            margin: 40px 0;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--color-text-subtle);
+        }
+
+        blockquote cite {
+            display: block;
+            margin-top: 15px;
+            font-style: normal;
+            color: var(--color-light);
+            font-weight: 600;
+        }
+
+        /* --- RESPONSIVE ADJUSTMENTS --- */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .profile-info h1 {
+                font-size: 3rem;
+            }
+            .profile-info p {
+                font-size: 1.2rem;
+            }
+            .profile-header img {
+                width: 150px;
+                height: 150px;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .career-block {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .club-details {
+                text-align: left;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+
+    <div class="profile-header">
+        <img src="r91.webp" alt="Foto Ronaldo Nazário">
+        <div class="profile-info">
+            <h1>RONALDO <br> NAZÁRIO</h1>
+            <p>O Fenômeno &nbsp;•&nbsp; Striker Sentral</p>
+        </div>
+    </div>
+
+    <p>Ronaldo Nazário de Lima, dikenal sebagai **R9** atau **O Fenômeno**, adalah salah satu striker sentral paling berbakat secara alami dalam sejarah sepak bola. Kombinasi kecepatan, kekuatan mentah, dan kemampuan *finishing* yang mematikan di kedua kaki membuatnya menjadi mimpi buruk bagi setiap bek. Puncak kariernya ditandai dengan kemenangan **Piala Dunia 2002** setelah mengatasi cedera parah.</p>
+
+    <h2>Sorotan Statistik</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="value">2</div>
+            <div class="label">Piala Dunia FIFA</div>
+        </div>
+        <div class="stat-card">
+            <div class="value">2</div>
+            <div class="label">Ballon d'Or</div>
+        </div>
+        <div class="stat-card">
+            <div class="value">15</div>
+            <div class="label">Gol Piala Dunia (Eks-Rekor)</div>
+        </div>
+        <div class="stat-card">
+            <div class="value">414+</div>
+            <div class="label">Gol Karier Klub & Timnas</div>
+        </div>
+    </div>
+
+    <h2>Perjalanan Fenomena</h2>
+    <div class="career-blocks">
+        <div class="career-block">
+            <div class="club-name">Cruzeiro</div>
+            <div class="club-details">
+                1993–1994 | **44 Gol** dalam 47 Penampilan
+            </div>
+        </div>
+        <div class="career-block">
+            <div class="club-name">PSV Eindhoven</div>
+            <div class="club-details">
+                1994–1996 | **42 Gol** dalam 46 Penampilan
+            </div>
+        </div>
+        <div class="career-block">
+            <div class="club-name">FC Barcelona</div>
+            <div class="club-details">
+                1996–1997 | **47 Gol** dalam 49 Penampilan | Termasuk Pemenang FIFA World Player termuda
+            </div>
+        </div>
+        <div class="career-block">
+            <div class="club-name">Inter Milan</div>
+            <div class="club-details">
+                1997–2002 | **25 Gol** di Serie A (Musim Terbaik) | Memenangkan Ballon d'Or ke-2
+            </div>
+        </div>
+        <div class="career-block">
+            <div class="club-name">Real Madrid (Galácticos)</div>
+            <div class="club-details">
+                2002–2007 | **104 Gol** | Juara La Liga
+            </div>
+        </div>
+        <div class="career-block">
+            <div class="club-name">AC Milan</div>
+            <div class="club-details">
+                2007–2008 | Masa singkat akibat cedera
+            </div>
+        </div>
+    </div>
+
+    <h2>Gaya Bermain</h2>
+    <p>Ronaldo dikenal dengan **"elastico"** (flip-flop) yang ikonik, kemampuan mengubah kecepatan dengan mudah, dan *step-over* yang eksplosif. Meskipun cedera lutut kronis membatasi bagian akhir kariernya, di masa puncaknya, dia adalah perwujudan striker yang sempurna: cepat, kuat, dan klinis.</p>
+
+    <blockquote>
+        "Dia (Ronaldo) adalah yang terhebat. Dia memiliki segalanya. Dia adalah Fenomena."
+        <cite>— Zinedine Zidane</cite>
+    </blockquote>
+
+        <a href="index.html" class="back-button">
+        <i class="fas fa-arrow-left"></i> Kembali ke Portofolio
+    </a>
+
+</div>
+
+
+
+</body>
+</html>

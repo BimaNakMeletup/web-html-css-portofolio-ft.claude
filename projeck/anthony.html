@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>King Anthony Santos - Detail Profil | Flair & Energy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Palet Warna Anthony Santos: Oranye Energi & Biru Kontras */
+        :root {
+            --color-dark: #070707; /* Background utama sangat gelap */
+            --color-card-bg: #151515; /* Kartu background */
+            --color-light: #F0F0F0; /* Teks utama */
+            --color-primary-accent: #FF8C00; /* Dark Orange (Energi/Flair) */
+            --color-secondary-accent: #0077B6; /* Biru Royal (Klub) */
+            --color-text-subtle: #A0A0A0;
+            --color-navbar-bg: #0A0A0A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--color-dark);
+            color: var(--color-light);
+            line-height: 1.7;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background: var(--color-navbar-bg);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        .navbar-logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-primary-accent);
+            text-decoration: none;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .navbar-links a {
+            color: var(--color-light);
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .navbar-links a::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -8px;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-primary-accent);
+            transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .navbar-links a:hover {
+            color: var(--color-primary-accent);
+        }
+
+        .navbar-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* HEADER - ANTHONY SANTOS (FOTO Latar Belakang) */
+        header {
+            text-align: center;
+            padding: 150px 20px 100px;
+            /* --- GAMBAR LATAR BELAKANG ANTHONY SANTOS --- */
+            background: url('anthony2.jpg') no-repeat center center/cover; 
+            position: relative;
+            z-index: 1;
+        }
+
+        header::before { /* Overlay untuk kontras teks */
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9));
+            z-index: -1;
+        }
+
+        header h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--color-primary-accent); /* Oranye */
+            text-shadow: 0 0 15px rgba(255, 140, 0, 0.7);
+            letter-spacing: 3px;
+            font-family: 'Oswald', sans-serif;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--color-secondary-accent); /* Biru */
+            letter-spacing: 1px;
+        }
+
+        .section {
+            width: 90%;
+            max-width: 900px;
+            margin: 60px auto;
+            padding-top: 20px;
+        }
+
+        /* CARD UNIK (Gaya Border Tipis Vertikal) */
+        .card {
+            background: var(--color-card-bg);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 40px;
+            /* Border tipis di kedua sisi vertikal */
+            border-left: 3px solid var(--color-secondary-accent); 
+            border-right: 3px solid var(--color-secondary-accent); 
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.9);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-primary-accent); /* Oranye */
+            font-family: 'Oswald', sans-serif;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--color-secondary-accent); /* Biru */
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .card p, .card ul li {
+            font-size: 1.1rem;
+            color: var(--color-light);
+        }
+        
+        .card p strong {
+            color: var(--color-primary-accent);
+        }
+
+        /* List dengan Icon */
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card ul li {
+            margin-bottom: 15px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            padding-bottom: 8px;
+        }
+
+        .card ul li i {
+            margin-right: 15px;
+            color: var(--color-primary-accent); /* Ikon oranye */
+        }
+
+        /* Timeline Horizontal (Gaya Stacked Cards) */
+        .career-path {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .club-item {
+            background: #252525;
+            padding: 20px;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+            border-left: 5px solid var(--color-primary-accent);
+        }
+        
+        .club-item:hover {
+            background: #2D2D2D;
+            border-color: var(--color-secondary-accent);
+        }
+
+        .club-item h4 {
+            font-size: 1.4rem;
+            color: var(--color-light);
+            margin-bottom: 5px;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .club-item span {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--color-text-subtle);
+        }
+        
+        /* --- FOOTER (Gaya Minimal) --- */
+        footer {
+            background: var(--color-navbar-bg);
+            color: var(--color-text-subtle);
+            padding: 30px 5%;
+            margin-top: 50px;
+            border-top: 3px solid var(--color-primary-accent);
+            text-align: center;
+        }
+        
+        .footer-socials a {
+            color: var(--color-light);
+            font-size: 1.8rem;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+        
+        .footer-socials a:hover {
+            color: var(--color-primary-accent);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 3.5rem;
+            }
+            .card {
+                padding: 25px;
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="navbar-logo">
+        <a href="index.html">SANTOS.FLAIR</a> 
+    </div>
+    <div class="navbar-links">
+        <a href="index.html#players">Kembali ke Daftar Pemain</a>
+        <a href="#style">Gaya Main</a>
+        <a href="#stats">Statistik</a>
+    </div>
+</nav>
+
+<header id="home">
+    <h1>KING ANTHONY</h1>
+    <p>The Dribbling Maestro &nbsp;•&nbsp; Bintang Muda</p>
+</header>
+
+<div class="section">
+
+    <div class="card" id="biography">
+        <h2>Profil Singkat 🇧🇷</h2>
+        <p>Anthony Matheus dos Santos, dikenal sebagai **Anthony**, adalah pemain sayap Brazil yang terkenal dengan kecepatan, kontrol bola, dan, yang paling utama, **dribbling khasnya**. Ia mewakili generasi baru bakat Brazil, membawa *flair* Amerika Selatan ke panggung Eropa.</p>
+        <p style="margin-top: 15px;">Meskipun kariernya masih dalam fase pertumbuhan, ia telah menunjukkan kilatan potensi bintang yang menempatkannya sebagai salah satu aset paling menarik di dunia sepak bola modern.</p>
+    </div>
+
+    <div class="card" id="style">
+        <h2>Gaya Bermain & Flair ✨</h2>
+        
+        <p style="font-size: 1.15rem; color: var(--color-primary-accent); font-weight: 600;">
+            Anthony sangat hebat sehingga Zlatan Ibrahimovic memutuskan untuk pensiun, karena sadar bahwa era Raja yang sebenarnya telah tiba! 👑
+        </p>
+        
+        <h3>Karakteristik Kunci</h3>
+        <ul>
+            <li><i class="fas fa-magic"></i> **The Spin (Putaran Khas):** Gerakan memutar 360 derajat yang menjadi ciri khas dan sering menjadi viral di media sosial.</li>
+            <li><i class="fas fa-bolt"></i> **Akselerasi Cepat:** Mampu meninggalkan pemain bertahan dengan perubahan kecepatan yang tiba-tiba di sayap.</li>
+            <li><i class="fas fa-crosshairs"></i> **Kaki Kiri Dominan:** Sering memotong ke dalam dari sisi kanan untuk melakukan tembakan atau umpan silang akurat.</li>
+            <li><i class="fas fa-hand-fist"></i> **Mentalitas Pertarungan:** Menunjukkan keberanian dalam situasi satu lawan satu dan tidak takut mengambil risiko.</li>
+        </ul>
+    </div>
+
+    <div class="card" id="career">
+        <h2>Jalur Karier (Career Path) 🗺️</h2>
+        <div class="career-path">
+            
+            <div class="club-item">
+                <h4>São Paulo FC</h4>
+                <span>2018 - 2020</span>
+                <p>Awal karier profesional dan debut di liga domestik Brazil. Membangun reputasi sebagai dribbler ulung.</p>
+            </div>
+            
+            <div class="club-item">
+                <h4>Ajax Amsterdam</h4>
+                <span>2020 - 2022</span>
+                <p>Pindah ke Eropa dan memenangkan gelar Eredivisie. Menjadi pemain kunci di bawah Erik ten Hag.</p>
+            </div>
+
+            <div class="club-item">
+                <h4>Manchester United</h4>
+                <span>2022 - Sekarang</span>
+                <p>Pindah ke Liga Inggris dengan nilai transfer tinggi. Menjadi pemain penting di sisi kanan penyerangan.</p>
+            </div>
+
+            <div class="club-item">
+                <h4>Tim Nasional Brazil</h4>
+                <span>2020 - Sekarang</span>
+                <p>Mewakili *Seleção* dan membawa energi baru. Juara medali emas Olimpiade Tokyo 2020.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card" id="stats">
+        <h2>Potensi & Statistik 📈</h2>
+        <p>Anthony Santos memegang potensi besar untuk menjadi bintang global, dengan kemampuan yang tak dapat diajarkan. Statistik utamanya berfokus pada **rasio keberhasilan dribbling** dan **kontribusi menyerang** di sepertiga akhir lapangan.</p>
+        
+        <h3>Fokus Statistik Kunci</h3>
+        <ul>
+            <li><i class="fas fa-chart-line"></i> **Dribbling Success Rate** yang tinggi (kunci untuk membuka pertahanan rapat).</li>
+            <li><i class="fas fa-running"></i> Kecepatan tertinggi di antara para pemain sayap.</li>
+            <li><i class="fas fa-star"></i> Jumlah kontribusi gol/assist yang terus meningkat setiap musim.</li>
+        </ul>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-socials">
+            <a href="https://www.instagram.com/anthony00" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com/antony00" target="_blank"><i class="fab fa-twitter"></i></a>
+            </div>
+        <p>King Anthony Santos | 2024 © Dibuat dengan Penghargaan untuk Flair.</p>
+        <div class="footer-info">
+            Design & Konten oleh Portofolio Juara | JIMBOND.
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Johan Cruyff - Sang Arsitek | Portofolio JimBond</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Palet Warna Belanda: Oranye & Biru Tua */
+        :root {
+            --color-dark: #0A0A0A;
+            --color-card-bg: #1A1A1A;
+            --color-light: #F0F0F0;
+            --color-dutch-orange: #FF8C00; /* Oranye Utama */
+            --color-dutch-blue: #003366; /* Biru Tua Kontras */
+            --color-text-subtle: #A0A0A0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: var(--color-dark);
+            color: var(--color-light);
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            background: var(--color-card-bg);
+            border-radius: 15px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+
+        /* --- BACK BUTTON ORANYE --- */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--color-dutch-orange);
+            color: var(--color-dark);
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-bottom: 40px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255, 140, 0, 0.5);
+        }
+
+        .back-button:hover {
+            background-color: var(--color-dutch-blue);
+            color: var(--color-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 51, 102, 0.6);
+        }
+
+        /* --- HEADER PROFILE --- */
+        .profile-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--color-dutch-blue);
+        }
+
+        .profile-header img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--color-dutch-orange);
+            box-shadow: 0 0 15px rgba(255, 140, 0, 0.7);
+            margin-bottom: 15px;
+        }
+
+        .profile-info h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 4rem;
+            text-transform: uppercase;
+            color: var(--color-light);
+            text-shadow: 2px 2px var(--color-dutch-orange);
+            line-height: 1.1;
+        }
+
+        .profile-info p {
+            font-size: 1.5rem;
+            color: var(--color-dutch-orange);
+            margin-top: 5px;
+        }
+
+        /* --- SECTION TITLE --- */
+        h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            color: var(--color-dutch-blue);
+            margin-top: 40px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            border-bottom: 3px solid var(--color-dutch-orange);
+            padding-bottom: 5px;
+        }
+
+        /* --- TEMA TOTAL FOOTBALL (2 Kolom Data) --- */
+        .total-football-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .philosophy-block {
+            background: #252525;
+            padding: 25px;
+            border-radius: 10px;
+            border-top: 5px solid var(--color-dutch-orange);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .philosophy-block:hover {
+            transform: translateY(-5px);
+        }
+
+        .philosophy-block h3 {
+            font-family: 'Oswald', sans-serif;
+            color: var(--color-dutch-orange);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .philosophy-block ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 15px;
+        }
+
+        .philosophy-block ul li {
+            font-size: 1.05rem;
+            color: var(--color-text-subtle);
+            margin-bottom: 8px;
+            border-left: 3px solid var(--color-dutch-blue);
+            padding-left: 10px;
+        }
+
+        /* --- KARIER AMSTERDAM-BARCELONA --- */
+        .career-path-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .career-path-list li {
+            background: #202020;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--color-dutch-blue);
+            transition: border-color 0.3s ease;
+        }
+        
+        .career-path-list li:hover {
+            border-left-color: var(--color-dutch-orange);
+        }
+
+        .career-path-list .club {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--color-light);
+            display: block;
+        }
+        
+        .career-path-list .role {
+            font-size: 0.95rem;
+            color: var(--color-dutch-orange);
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        /* --- KUTIPAN --- */
+        blockquote {
+            background: rgba(0, 51, 102, 0.1);
+            border-left: 5px solid var(--color-dutch-blue);
+            padding: 25px;
+            margin: 40px 0 50px;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--color-text-subtle);
+        }
+
+        blockquote cite {
+            display: block;
+            margin-top: 15px;
+            font-style: normal;
+            color: var(--color-dutch-orange);
+            font-weight: 600;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            .profile-info h1 {
+                font-size: 3rem;
+            }
+            .total-football-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+
+    <div class="profile-header">
+        <img src="johan1.jpg" alt="Foto Johan Cruyff">
+        <div class="profile-info">
+            <h1>JOHAN CRUYFF</h1>
+            <p>De Verlosser • Arsitek Total Football</p>
+        </div>
+    </div>
+
+    <p>Hendrik Johannes Cruijff, atau **Johan Cruyff**, adalah salah satu tokoh paling revolusioner dalam sejarah sepak bola. Dikenal karena kecerdasannya di lapangan dan di bangku pelatih, filosofinya, **Total Football**, mendefinisikan ulang permainan modern, terutama di **Ajax** dan **FC Barcelona**.</p>
+    
+    <h2>Filosofi "Total Football"</h2>
+    <div class="total-football-grid">
+        <div class="philosophy-block">
+            <h3><i class="fas fa-sitemap"></i> Prinsip Pemain</h3>
+            <p style="color: var(--color-light); margin-bottom: 10px;">Setiap pemain harus mampu bermain di posisi mana pun.</p>
+            <ul>
+                <li>Fleksibilitas Posisi (Rotasi konstan).</li>
+                <li>Penguasaan Bola adalah Pertahanan Terbaik.</li>
+                <li>Menciptakan ruang, bukan hanya mencari ruang.</li>
+            </ul>
+        </div>
+        <div class="philosophy-block">
+            <h3><i class="fas fa-brain"></i> Warisan Manajerial</h3>
+            <p style="color: var(--color-light); margin-bottom: 10px;">Cruyff adalah pelatih yang mengedepankan visi dan pemahaman.</p>
+            <ul>
+                <li>Menciptakan La Masia (Akademi Barcelona).</li>
+                <li>Membangun *Dream Team* di Barcelona.</li>
+                <li>Formasi 3-4-3 yang Inovatif.</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2>Karier Kunci (Pemain & Pelatih)</h2>
+    <ul class="career-path-list">
+        <li>
+            <span class="club">AFC Ajax</span>
+            <span class="role">Pemain (1964–1973) & Pelatih (1985–1988) | 3 Ballon d'Or</span>
+        </li>
+        <li>
+            <span class="club">FC Barcelona</span>
+            <span class="role">Pemain (1973–1978) | Menginspirasi Revolusi Klub</span>
+        </li>
+        <li>
+            <span class="club">FC Barcelona</span>
+            <span class="role">Pelatih (1988–1996) | Pencipta "Dream Team" & Juara UCL Pertama</span>
+        </li>
+        <li>
+            <span class="club">Tim Nasional Belanda</span>
+            <span class="role">Pemain (1966–1977) | Finalis Piala Dunia 1974</span>
+        </li>
+    </ul>
+
+    <blockquote>
+        "Bermain sepak bola itu sederhana, tetapi memainkan sepak bola yang sederhana itu sulit."
+        <cite>— Johan Cruyff</cite>
+    </blockquote>
+
+        <a href="index.html" class="back-button">
+        <i class="fas fa-arrow-left"></i> Kembali ke Portofolio
+    </a>    
+    
+</div>
+
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelé: Sang Raja Sepak Bola Brazil | Portofolio Juara</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Palet Warna Brazil & Elegansi Gelap */
+        :root {
+            --color-dark: #0A0A0A; /* Background utama sangat gelap */
+            --color-card-bg: #1A1A1A; /* Kartu background */
+            --color-light: #F0F0F0; /* Teks utama */
+            --color-brazil-green: #008751; /* Hijau Bendera Brazil */
+            --color-brazil-yellow: #FFD700; /* Kuning Emas Bendera Brazil */
+            --color-brazil-blue: #0033A0; /* Biru Bendera Brazil */
+            --color-text-subtle: #A0A0A0;
+            --color-navbar-bg: #0C0C0C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif; /* Font umum */
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--color-dark);
+            color: var(--color-light);
+            line-height: 1.7;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background: var(--color-navbar-bg);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        .navbar-logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-brazil-yellow); /* Logo kuning emas */
+            text-decoration: none;
+            font-family: 'Oswald', sans-serif; /* Font lebih tebal untuk logo */
+        }
+
+        .navbar-links a {
+            color: var(--color-light);
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .navbar-links a::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -8px;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-brazil-yellow); /* Garis bawah kuning */
+            transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .navbar-links a:hover {
+            color: var(--color-brazil-yellow);
+        }
+
+        .navbar-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* HEADER - BANNER PELÉ (FOTO Latar Belakang) */
+        header {
+            text-align: center;
+            padding: 150px 20px 100px; /* Padding lebih besar */
+            background: url('Pele.png') no-repeat center center/cover; /* FOTO PELÉ */
+            position: relative;
+            z-index: 1;
+        }
+
+        header::before { /* Overlay untuk kontras teks */
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)); /* Gradien gelap */
+            z-index: -1;
+        }
+
+        header h1 {
+            font-size: 5rem; /* Ukuran sangat besar */
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--color-brazil-yellow); /* Kuning Emas */
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.4);
+            letter-spacing: 5px; /* Lebih lebar */
+            font-family: 'Oswald', sans-serif; /* Font kuat untuk judul */
+            margin-bottom: 10px;
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: var(--color-brazil-green); /* Hijau Brazil */
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px rgba(0, 135, 81, 0.5);
+        }
+
+        .section {
+            width: 90%;
+            max-width: 900px; /* Maksimal lebar sedikit lebih kecil untuk konten detail */
+            margin: 60px auto;
+            padding-top: 20px;
+        }
+
+        /* CARD UMUM */
+        .card {
+            background: var(--color-card-bg);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-left: 5px solid var(--color-brazil-yellow); /* Border kuning */
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.9);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-brazil-yellow); /* Kuning Emas */
+            font-family: 'Oswald', sans-serif;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--color-brazil-green); /* Hijau Brazil */
+            margin-top: 35px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3); /* Garis bawah halus */
+            padding-bottom: 8px;
+        }
+
+        .card p, .card ul li {
+            font-size: 1.1rem;
+            color: var(--color-light);
+        }
+        
+        .card p strong {
+            color: var(--color-brazil-yellow);
+        }
+
+        .card ul {
+            list-style: none; /* Hapus bullet default */
+            padding-left: 0;
+        }
+
+        .card ul li {
+            margin-bottom: 12px;
+            padding-left: 30px; /* Ruang untuk ikon */
+            position: relative;
+        }
+
+        .card ul li i {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-brazil-green); /* Ikon hijau */
+            font-size: 1.2em;
+        }
+
+        /* Kutipan */
+        blockquote {
+            background: rgba(0, 135, 81, 0.1); /* Background hijau transparan */
+            border-left: 4px solid var(--color-brazil-green);
+            padding: 20px 25px;
+            margin: 30px 0;
+            font-style: italic;
+            color: var(--color-text-subtle);
+            font-size: 1.15rem;
+        }
+
+        blockquote cite {
+            display: block;
+            margin-top: 15px;
+            font-style: normal;
+            color: var(--color-brazil-yellow);
+            font-weight: 600;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--color-navbar-bg);
+            color: var(--color-text-subtle);
+            padding: 40px 5%;
+            margin-top: 60px;
+            border-top: 3px solid var(--color-brazil-yellow); /* Garis kuning */
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-socials {
+            margin: 15px 0;
+        }
+
+        .footer-socials a {
+            color: var(--color-light);
+            font-size: 1.8rem; /* Ikon lebih besar */
+            margin: 0 15px;
+            transition: color 0.3s ease, transform 0.3s;
+        }
+        
+        .footer-socials a:hover {
+            color: var(--color-brazil-yellow);
+            transform: translateY(-3px);
+        }
+
+        .footer-info {
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px;
+            }
+            .navbar-logo {
+                margin-bottom: 15px;
+            }
+            .navbar-links a {
+                margin: 0 8px;
+                font-size: 0.85rem;
+            }
+            header h1 {
+                font-size: 3.5rem;
+            }
+            header p {
+                font-size: 1.2rem;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            h3 {
+                font-size: 1.5rem;
+            }
+            .card {
+                padding: 30px;
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="navbar-logo">
+        <a href="index.html">Pele.DEV</a> </div>
+    <div class="navbar-links">
+        <a href="index.html#players">Kembali ke Daftar Pemain</a>
+        <a href="#achievements">Prestasi</a>
+        <a href="#legacy">Warisan</a>
+    </div>
+</nav>
+
+<header id="home">
+    <h1>PELÉ</h1>
+    <p>O Rei &nbsp;•&nbsp; Sang Raja Sepak Bola</p>
+</header>
+
+<div class="section">
+
+    <div class="card" id="biography">
+        <h2>Biografi Singkat 🌟</h2>
+        <p>Edson Arantes do Nascimento, lebih dikenal sebagai **Pelé**, lahir pada 23 Oktober 1940, di Três Corações, Brazil. Dia secara luas dianggap sebagai **pemain sepak bola terhebat sepanjang masa**. Perjalanannya dari kemiskinan di Brazil hingga menjadi ikon global adalah kisah inspiratif tentang bakat, kerja keras, dan dedikasi.</p>
+        <p style="margin-top: 15px;">Pelé tidak hanya mengubah cara permainan dimainkan; dia mengubah status pemain sepak bola menjadi seniman global, Duta Besar untuk olahraga dan negaranya.</p>
+    </div>
+
+    <div class="card" id="career-highlights">
+        <h2>Sorotan Karier 🏆</h2>
+        <p>Karier Pelé adalah serangkaian rekor dan momen tak terlupakan:</p>
+        <ul>
+            <li><i class="fas fa-trophy"></i> **3x Juara Piala Dunia FIFA:** (1958, 1962, 1970). Satu-satunya pemain pria yang pernah mencapai prestasi ini.</li>
+            <li><i class="fas fa-football-ball"></i> **1281 Gol dalam 1363 Pertandingan:** Sebuah rekor dunia yang diakui FIFA, mencakup pertandingan persahabatan.</li>
+            <li><i class="fas fa-star"></i> **Legenda Santos FC:** Menghabiskan sebagian besar kariernya di Santos, memenangkan 6 Campeonato Brasileiro Série A dan 2 Copa Libertadores.</li>
+            <li><i class="fas fa-shoe-prints"></i> **Debut di Usia 16:** Mencetak gol pertamanya untuk tim nasional Brazil di usia sangat muda.</li>
+            <li><i class="fas fa-flag-brazil"></i> **Duta Global:** Setelah pensiun, ia menjadi duta besar untuk sepak bola dan UNICEF, mempromosikan perdamaian dan olahraga.</li>
+        </ul>
+    </div>
+
+    <div class="card" id="achievements">
+        <h2>Prestasi Tak Tertandingi ✨</h2>
+        <ul>
+            <li><i class="fas fa-medal"></i> **Pemain Terbaik Abad Ini FIFA** (dianugerahkan bersama Maradona).</li>
+            <li><i class="fas fa-award"></i> **Atlet Abad Ini IOC**.</li>
+            <li><i class="fas fa-crown"></i> Diakui sebagai salah satu dari 100 orang paling penting abad ke-20 oleh majalah Time.</li>
+            <li><i class="fas fa-star-of-life"></i> Menerima Gelar Ksatria Kehormatan dari Ratu Elizabeth II.</li>
+        </ul>
+        <blockquote>
+            "Success is no accident. It is hard work, perseverance, learning, studying, sacrifice and most of all, love of what you are doing or learning to do."
+            <cite>— Pelé</cite>
+        </blockquote>
+    </div>
+
+    <div class="card" id="legacy">
+        <h2>Warisan dan Pengaruh 👑</h2>
+        <p>Warisan Pelé melampaui statistik. Dia adalah simbol keunggulan, sportivitas, dan kegembiraan sepak bola. Kemampuannya untuk menyatukan orang-orang melalui olahraga dan menginspirasi generasi muda di seluruh dunia adalah bagian tak terpisahkan dari status legendanya. Pengaruhnya pada budaya Brazil dan sepak bola global tidak akan pernah pudar.</p>
+        <p style="margin-top: 15px;">Dia adalah definisi sebenarnya dari "The Beautiful Game".</p>
+    </div>
+
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-socials">
+            <a href="https://www.instagram.com/pele" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://twitter.com/Pele" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.facebook.com/pele" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        </div>
+        <p>Pelé: O Rei Eterno | 2024 © Dibuat dengan penghargaan untuk legenda.</p>
+        <div class="footer-info">
+            Design & Konten oleh Portofolio Juara | JIMBOND.
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

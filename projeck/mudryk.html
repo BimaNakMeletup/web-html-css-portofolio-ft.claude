@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lord Mudryk - Kecepatan Elektrik | Portofolio JimBond</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Electrolize&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Palet Warna Mudryk: Biru Elektrik (Speed) & Hitam Kontras */
+        :root {
+            --color-dark: #080808;
+            --color-card-bg: #141414;
+            --color-light: #F0F0F0;
+            --color-primary-accent: #00BFFF; /* Deep Sky Blue - Biru Elektrik */
+            --color-secondary-accent: #FFD700; /* Emas */
+            --color-text-subtle: #A0A0A0;
+            --color-navbar-bg: #0A0A0A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Electrolize', sans-serif; /* Font Cyberpunk/Modern */
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--color-dark);
+            color: var(--color-light);
+            line-height: 1.6;
+        }
+
+        /* --- NAVBAR & GLOBAL ELEMENTS --- */
+        .navbar {
+            background: var(--color-navbar-bg);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+        }
+
+        .navbar-logo a {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-primary-accent);
+            text-decoration: none;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .navbar-links a {
+            color: var(--color-light);
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .navbar-links a:hover {
+            color: var(--color-primary-accent);
+        }
+
+        /* --- HEADER ASIMETRIS (PROFILE HERO) --- */
+        .profile-hero {
+            position: relative;
+            height: 500px;
+            background: var(--color-card-bg);
+            overflow: hidden;
+            border-bottom: 5px solid var(--color-primary-accent);
+        }
+
+        .hero-bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Latar belakang abstrak untuk kecepatan */
+            background: linear-gradient(135deg, #001f3f, #000000 80%);
+            transform: skewY(-5deg); /* Elemen miring */
+            transform-origin: top left;
+            z-index: 100;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 150;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            padding: 0 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-content img {
+            width: 350px;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 5px;
+            border: 5px solid var(--color-secondary-accent);
+            box-shadow: 0 0 30px var(--color-primary-accent);
+            margin-right: 50px;
+            transform: translateY(-20px); /* Sedikit naik */
+        }
+
+        .hero-info h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 5.5rem;
+            text-transform: uppercase;
+            color: var(--color-light);
+            text-shadow: 0 0 10px var(--color-primary-accent);
+            line-height: 1;
+        }
+
+        .hero-info p {
+            font-size: 1.8rem;
+            color: var(--color-secondary-accent);
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        .section {
+            width: 90%;
+            max-width: 1100px;
+            margin: 60px auto;
+            padding-top: 20px;
+            display: flex;
+            gap: 40px;
+        }
+
+        .main-content {
+            flex: 3;
+        }
+
+        .sidebar {
+            flex: 1;
+            /* Blok Fixed Stats */
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            padding: 20px;
+            background: var(--color-card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--color-secondary-accent);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+            align-self: flex-start;
+        }
+
+        .sidebar h3 {
+            font-family: 'Oswald', sans-serif;
+            color: var(--color-secondary-accent);
+            border-bottom: 2px solid var(--color-primary-accent);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .stat-item {
+            padding: 10px 0;
+            border-bottom: 1px dashed #333;
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        .stat-item .value {
+            font-size: 1.8rem;
+            color: var(--color-primary-accent);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-item .label {
+            font-size: 0.9rem;
+            color: var(--color-text-subtle);
+        }
+
+        /* --- CONTENT CARDS (SKEW EFFECT) --- */
+        .card {
+            background: var(--color-card-bg);
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-left: 5px solid var(--color-primary-accent);
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: skewX(-1deg) translateY(-3px); /* Gerakan miring saat hover */
+            border-color: var(--color-secondary-accent);
+        }
+
+        h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            color: var(--color-primary-accent);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .card p strong {
+            color: var(--color-secondary-accent);
+        }
+
+        /* --- LIST/HIGHLIGHTS --- */
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .card ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid #222;
+            color: var(--color-text-subtle);
+        }
+
+        .card ul li i {
+            margin-right: 15px;
+            color: var(--color-primary-accent);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--color-navbar-bg);
+            color: var(--color-text-subtle);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        /* --- RESPONSIVE ADJUSTMENTS --- */
+        @media (max-width: 1000px) {
+            .section {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: static; /* Hilangkan sticky di mobile */
+                width: 100%;
+                margin-bottom: 40px;
+            }
+            .hero-content {
+                flex-direction: column;
+                padding-top: 50px;
+            }
+            .hero-content img {
+                width: 100%;
+                max-width: 300px;
+                height: auto;
+                margin-right: 0;
+                margin-bottom: 20px;
+                transform: translateY(0);
+            }
+            .profile-hero {
+                height: auto;
+                padding-bottom: 50px;
+            }
+            .hero-bg-overlay {
+                transform: skewY(0deg); /* Hilangkan kemiringan di mobile */
+            }
+            .hero-info h1 {
+                font-size: 4rem;
+            }
+            .hero-info p {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="navbar-logo">
+        <a href="index.html">MUDRYK.SPEED</a>
+    </div>
+    <div class="navbar-links">
+        <a href="index.html#players">Pemain Lain</a>
+        <a href="#momentum">Momentum</a>
+        <a href="#analysis">Analisis</a>
+    </div>
+</nav>
+
+<header class="profile-hero">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-content">
+        <img src="mudryk1.webp" alt="Mykhailo Mudryk Action Shot">
+        <div class="hero-info">
+            <p>// PROFILE INITIATED</p>
+            <h1>MYKHAILO <br> MUDRYK</h1>
+            <p>The Electric Bolt &nbsp;•&nbsp; Forward/Winger</p>
+        </div>
+    </div>
+</header>
+
+<div class="section">
+    
+    <aside class="sidebar">
+        <h3>⚡ DATA INTI ⚡</h3>
+        <div class="stat-item">
+            <span class="value">36.63 km/h</span>
+            <span class="label">Kecepatan Maksimal</span>
+        </div>
+        <div class="stat-item">
+            <span class="value">200+</span>
+            <span class="label">Total Dribbles (Projected)</span>
+        </div>
+        <div class="stat-item">
+            <span class="value">100%</span>
+            <span class="label">Momentum Transfer</span>
+        </div>
+        <div class="stat-item">
+            <span class="value">Future</span>
+            <span class="label">Potensi Puncak</span>
+        </div>
+    </aside>
+
+    <div class="main-content">
+        
+        <div class="card" id="biography">
+            <h2>// KODE MUDRYK</h2>
+            <p>Mykhailo Petrovych Mudryk, yang dijuluki **"The Electric Bolt"**, adalah pemain sayap Ukraina yang identik dengan akselerasi yang mematikan dan kemampuan teknis yang tajam. Dia adalah representasi sempurna dari sepak bola modern yang menuntut **kecepatan absolut** dan **efisiensi vertikal**.</p>
+            <p style="margin-top: 15px; color: var(--color-primary-accent); font-weight: 600;">
+                Mudryk bukan hanya berlari; dia mengubah pertahanan lawan menjadi *static*. Kecepatannya memaksa seluruh lini belakang lawan untuk mengubah posisi secara instan.
+            </p>
+        </div>
+
+        <div class="card" id="momentum">
+            <h2>// FAKTOR KECEPATAN (MOMENTUM)</h2>
+            <p>Gaya bermainnya sangat langsung dan didorong oleh atribut fisiknya yang elit. Dia unggul dalam situasi transisi cepat dan merupakan ancaman konstan di belakang garis pertahanan tinggi.</p>
+            <ul>
+                <li><i class="fas fa-bolt"></i> **Akselerasi Linier:** Kemampuan mencapai kecepatan puncak dengan sangat cepat, menciptakan jarak instan dari *full-back*.</li>
+                <li><i class="fas fa-forward"></i> **Progressive Carrying:** Efisien dalam membawa bola dari zona tengah ke zona berbahaya lawan (verticality).</li>
+                <li><i class="fas fa-code-branch"></i> **Decision-making under Speed:** Terus berupaya meningkatkan keputusan akhir saat berlari kencang, mengubah potensi menjadi *goal contribution*.</li>
+            </ul>
+        </div>
+        
+        <div class="card" id="analysis">
+            <h2>// JALUR KARIR (PATH TO GLORY)</h2>
+            <p>Perjalanan Mudryk didominasi oleh perkembangan cepat dan transfer bernilai tinggi, mencerminkan besarnya potensi yang ia miliki.</p>
+
+            <ul style="margin-top: 20px;">
+                <li style="border-bottom: 2px solid var(--color-secondary-accent); padding-bottom: 10px;"><i class="fas fa-star-of-life"></i> **Shakhtar Donetsk (2018 - 2023):** Debut dan ledakan di Liga Champions yang menarik perhatian Eropa.</li>
+                <li style="border-bottom: 2px solid var(--color-secondary-accent); padding-top: 10px;"><i class="fas fa-shield-alt"></i> **Chelsea FC (2023 - Sekarang):** Menjadi bagian penting dari proyek tim London Biru, beroperasi di sisi kiri serangan.</li>
+                <li style="border-bottom: 2px solid var(--color-secondary-accent); padding-top: 10px;"><i class="fas fa-flag"></i> **Tim Nasional Ukraina (2022 - Sekarang):** Harapan utama bagi sepak bola Ukraina di level internasional.</li>
+            </ul>
+        </div>
+
+        <div class="card" id="potential">
+            <h2>// PROYEKSI POTENSI</h2>
+            <p>Mudryk diproyeksikan untuk menjadi pemain sayap kelas dunia. Jika ia dapat mencapai konsistensi dan akurasi dalam sentuhan terakhir (passing dan finishing), ia memiliki semua atribut fisik untuk mendominasi posisinya selama dekade mendatang. Dia adalah *asset* yang dibangun untuk kecepatan dan gelar.</p>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <p>Lord Mudryk | Data Feed Status: LIVE | Dibuat oleh JIMBOND.</p>
+</footer>
+
+</body>
+</html>

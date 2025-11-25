@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ronaldinho - Sang Pesulap | Portofolio JimBond</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Palet Warna Ronaldinho: Ungu/Magenta & Emas */
+        :root {
+            --color-dark: #101010;
+            --color-card-bg: #1F1F1F;
+            --color-light: #F0F0F0;
+            --color-magic-purple: #9932CC; /* Dark Orchid/Ungu Sihir */
+            --color-gold-accent: #FFC300; /* Emas Cerah */
+            --color-text-subtle: #A0A0A0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--color-dark);
+            color: var(--color-light);
+            line-height: 1.8; /* Line height lebih lebar untuk kenyamanan membaca */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 950px;
+            background: var(--color-card-bg);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+
+        /* --- BACK BUTTON PLAYFUL --- */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--color-magic-purple);
+            color: var(--color-light);
+            padding: 12px 25px;
+            border-radius: 30px; /* Bentuk membulat */
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 40px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(153, 50, 204, 0.6);
+        }
+
+        .back-button:hover {
+            background-color: var(--color-gold-accent);
+            color: var(--color-dark);
+            transform: scale(1.05);
+        }
+
+        /* --- HEADER PROFILE --- */
+        .profile-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 25px;
+            border-bottom: 2px dashed var(--color-magic-purple);
+        }
+
+        .profile-header img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--color-gold-accent);
+            box-shadow: 0 0 20px rgba(255, 195, 0, 0.8);
+            margin-bottom: 15px;
+        }
+
+        .profile-info h1 {
+            font-family: 'Pacifico', cursive; /* Font yang lebih playful/artistik */
+            font-size: 4.5rem;
+            text-transform: capitalize;
+            color: var(--color-light);
+            text-shadow: 3px 3px var(--color-magic-purple);
+            line-height: 1;
+        }
+
+        .profile-info p {
+            font-size: 1.6rem;
+            color: var(--color-gold-accent);
+            margin-top: 10px;
+        }
+
+        /* --- SECTION TITLE (Garis Berputar) --- */
+        h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--color-magic-purple);
+            margin-top: 50px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* --- KUTIPAN BERANI --- */
+        blockquote {
+            background: rgba(153, 50, 204, 0.1);
+            border-left: 5px solid var(--color-magic-purple);
+            padding: 25px;
+            margin: 40px 0;
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--color-light);
+            border-radius: 10px;
+        }
+
+        blockquote cite {
+            display: block;
+            margin-top: 15px;
+            font-style: normal;
+            color: var(--color-gold-accent);
+            font-weight: 600;
+        }
+
+        /* --- LIST KARAKTERISTIK --- */
+        .feature-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .feature-list li {
+            background: #2A2A2A;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 4px solid var(--color-gold-accent);
+        }
+
+        .feature-list li i {
+            margin-right: 15px;
+            color: var(--color-magic-purple);
+        }
+
+        .feature-list strong {
+            color: var(--color-gold-accent);
+        }
+
+        /* --- Teks Biasa --- */
+        p {
+            font-size: 1.1rem;
+            color: var(--color-text-subtle);
+        }
+
+        p strong {
+            color: var(--color-gold-accent);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            .profile-info h1 {
+                font-size: 3.5rem;
+            }
+            h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+
+    <div class="profile-header">
+        <img src="ronaldinho.jpg" alt="Foto Ronaldinho">
+        <div class="profile-info">
+            <h1>Ronaldinho</h1>
+            <p>Sang Pesulap • Joga Bonito</p>
+        </div>
+    </div>
+
+    <h2 id="biografi">Biografi & Karir Awal</h2>
+    <p>
+        **Ronaldo de Assis Moreira**, atau yang akrab disapa **Ronaldinho**, adalah seorang pesepakbola Brazil yang dikenal karena kemampuan teknisnya yang luar biasa, senyum khasnya, dan kontribusinya pada filosofi *Joga Bonito* (Permainan Indah). Lahir di Porto Alegre, Ronaldinho tumbuh di tengah kultur sepak bola jalanan Brazil, yang membentuk gaya bermainnya yang penuh improvisasi dan trik tak terduga.
+    </p>
+    <p>
+        Karir klubnya melambung tinggi di Eropa, dimulai dari Paris Saint-Germain, mencapai puncak kejayaan di **FC Barcelona**—di mana ia menjadi katalis utama kebangkitan klub—dan kemudian pindah ke AC Milan. Ronaldinho membawa kegembiraan kembali ke lapangan hijau, mengingatkan semua orang bahwa sepak bola adalah tontonan yang harus dinikmati.
+    </p>
+
+    <h2 id="style">Gaya Bermain: Sihir di Lapangan</h2>
+    <p>
+        Gaya bermain Ronaldinho bisa dibilang yang paling unik di antara legenda-legenda seangkatannya. Ia menggabungkan teknik murni Brazil dengan *flair* yang tak terduga. Keahlian utamanya adalah kontrol bola yang lengket, *no-look passes* (umpan tanpa melihat) yang membingungkan, dan kemampuan mencetak gol dari posisi yang mustahil.
+    </p>
+    <p>
+        **Elastisitas** dan **Roulette** adalah bagian rutin dari repertoarnya, tetapi yang membedakannya adalah **senyum**—ia menikmati setiap momen di lapangan, membuat penonton dan rekan setim ikut merasa bahagia. Kemampuannya untuk mengeksekusi *skill* paling rumit pada kecepatan penuh menjadikannya ancaman yang tak terhentikan. Ronaldinho adalah seniman yang menggunakan lapangan hijau sebagai kanvasnya.
+    </p>
+
+    <h2 id="prestasi">Prestasi Utama & Warisan</h2>
+    <div class="feature-list">
+        <ul>
+            <li><i class="fas fa-trophy"></i> **Piala Dunia FIFA 2002:** Memenangkan trofi paling bergengsi bersama Brazil, dengan gol lob ikonik melawan Inggris.</li>
+            <li><i class="fas fa-futbol"></i> **Liga Champions UEFA 2006:** Memimpin *Dream Team* Barcelona meraih gelar Eropa yang sangat dinantikan.</li>
+            <li><i class="fas fa-medal"></i> **Ballon d'Or 2005:** Puncak pengakuan individu atas dominasi dan kejeniusannya selama musim tersebut.</li>
+            <li><i class="fas fa-crown"></i> **Warisan Senyum:** Mempopulerkan *Joga Bonito* di era modern, meninggalkan warisan kegembiraan dan kebebasan bermain.</li>
+        </ul>
+    </div>
+    
+    <blockquote>
+        "Dia mampu melakukan hal-hal yang tidak ada pemain lain di dunia yang bisa lakukan. Itu adalah sihir."
+        <cite>— Frank Rijkaard (Mantan Pelatih Barcelona)</cite>
+    </blockquote>
+
+        <a href="index.html" class="back-button">
+        <i class="fas fa-arrow-left"></i> Kembali ke Portofolio
+    </a>
+
+</div>
+
+</body>
+</html>

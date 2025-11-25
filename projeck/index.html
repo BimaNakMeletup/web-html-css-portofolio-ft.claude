@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Juara | Front-End & Back-End Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --color-dark: #0a0a0a;
+            --color-card-bg: #161616;
+            --color-light: #f5f5f5;
+            --color-accent: #ffd700;
+            --color-secondary-accent: #00d4ff;
+            --color-text-subtle: #a0a0a0;
+            --color-navbar-bg: #000000;
+            --color-success: #38c172; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--color-dark);
+            color: var(--color-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        .navbar-logo a {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-secondary-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .navbar-links a {
+            color: var(--color-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+        
+        .navbar-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-accent), var(--color-secondary-accent));
+            transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .navbar-links a:hover {
+            color: var(--color-accent);
+        }
+
+        .navbar-links a:hover::before {
+            width: 100%;
+        }
+        
+        header {
+            text-align: center;
+            padding: 160px 20px 100px;
+            background: linear-gradient(-45deg, #000000, #1a1a1a, #0a0a0a, #1f1f1f);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.1), transparent 50%);
+            pointer-events: none;
+        }
+
+        header h1 {
+            font-size: 5.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #ffd700, #00d4ff, #ffd700);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 8s ease infinite;
+            letter-spacing: 5px;
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header p {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--color-text-subtle);
+            letter-spacing: 2px;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header p:first-of-type {
+            color: var(--color-secondary-accent);
+            font-weight: 600;
+        }
+
+        .section {
+            width: 88%;
+            max-width: 1200px;
+            margin: 80px auto;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .card {
+            background: linear-gradient(135deg, var(--color-card-bg), #1a1a1a);
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 50px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-accent), var(--color-secondary-accent), var(--color-accent));
+            background-size: 200% 100%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(255, 215, 0, 0.2);
+            border-color: rgba(255, 215, 0, 0.3);
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-secondary-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Montserrat', sans-serif;
+            display: inline-block;
+        }
+
+        h3 {
+            color: var(--color-secondary-accent);
+            font-size: 1.5rem;
+            margin: 30px 0 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .card:nth-of-type(3) h3, .card:nth-of-type(4) h3 { 
+            color: var(--color-accent);
+        }
+
+
+        .card p {
+            font-size: 1.1rem;
+            color: var(--color-light);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .card p strong {
+            color: var(--color-accent);
+            font-weight: 700;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul li {
+            padding: 12px 0;
+            font-size: 1.05rem;
+            color: var(--color-light);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        ul li i {
+            color: var(--color-accent);
+            font-size: 1.2rem;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.1));
+            color: var(--color-secondary-accent);
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 12px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--color-secondary-accent);
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            background: var(--color-secondary-accent);
+            color: var(--color-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+        }
+        
+        /* Styling untuk Hobbies - Baru */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .hobby-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: rgba(0, 212, 255, 0.05); 
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .hobby-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .hobby-icon {
+            font-size: 3rem;
+            color: var(--color-accent);
+            margin-bottom: 15px;
+        }
+
+        .hobby-item h4 {
+            color: var(--color-light);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .hobby-item p {
+            font-size: 0.9rem;
+            color: var(--color-text-subtle);
+        }
+        
+        /* Styling untuk Tombol Unduh CV */
+        .cv-download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(135deg, var(--color-success), #5cb85c);
+            color: var(--color-dark);
+            padding: 20px 30px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 1.15rem;
+            margin-top: 30px;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(56, 193, 114, 0.4);
+            border: 2px solid var(--color-success);
+        }
+
+        .cv-download-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(56, 193, 114, 0.6);
+            background: linear-gradient(135deg, #5cb85c, var(--color-success));
+        }
+
+
+        .portfolio-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .portfolio-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .portfolio-card {
+            background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+            border-radius: 16px;
+            padding: 35px;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .portfolio-link:hover .portfolio-card::before {
+            left: 100%;
+        }
+
+        .portfolio-link:hover .portfolio-card {
+            transform: translateY(-12px);
+            border-color: var(--color-accent);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.3);
+        }
+
+        .portfolio-card.featured {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(0, 212, 255, 0.15));
+            border: 2px solid rgba(255, 215, 0, 0.4);
+        }
+
+        .portfolio-icon {
+            font-size: 3.5rem;
+            color: var(--color-secondary-accent);
+            margin-bottom: 25px;
+            transition: all 0.4s ease;
+        }
+
+        .portfolio-link:hover .portfolio-icon {
+            transform: scale(1.15) rotate(5deg);
+            color: var(--color-accent);
+        }
+
+        .portfolio-title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--color-light);
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .portfolio-desc {
+            font-size: 1rem;
+            color: var(--color-text-subtle);
+            line-height: 1.7;
+            margin-bottom: 25px;
+            flex: 1;
+        }
+
+        .portfolio-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tech-badge {
+            background: rgba(0, 212, 255, 0.15);
+            color: var(--color-secondary-accent);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .tech-badge:hover {
+            background: var(--color-secondary-accent);
+            color: var(--color-dark);
+            transform: scale(1.05);
+        }
+
+        .portfolio-footer {
+            display: flex;
+            gap: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            color: var(--color-text-subtle);
+            font-size: 0.95rem;
+        }
+
+        .portfolio-footer span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .view-all-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--color-accent), #ffed4e);
+            color: var(--color-dark);
+            padding: 15px 25px;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            margin-top: auto;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .portfolio-link:hover .view-all-badge {
+            background: linear-gradient(135deg, #ffed4e, var(--color-accent));
+            transform: translateX(5px);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .players-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .player-link {
+            text-decoration: none; 
+            color: inherit; 
+            display: block; 
+        }
+
+        .player-card {
+            background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            height: 100%;
+        }
+
+        .player-link:hover .player-card {
+            transform: translateY(-10px) scale(1.02); 
+            border-color: var(--color-accent);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.4);
+        }
+        
+        .player-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            filter: brightness(0.85) saturate(1.2);
+            transition: all 0.4s ease;
+        }
+
+        .player-link:hover .player-card img {
+            filter: brightness(1.1) saturate(1.3);
+            transform: scale(1.05);
+        }
+
+        .player-content {
+            padding: 30px 25px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.1)); 
+            color: var(--color-accent);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            border: 1px solid var(--color-accent);
+            letter-spacing: 1px;
+        }
+
+        .player-name {
+            font-size: 1.8rem;
+            margin: 10px 0;
+            font-weight: 900;
+            color: var(--color-light);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .player-desc {
+            font-size: 0.95rem;
+            color: var(--color-text-subtle);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .player-footer {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .hidden-player {
+            display: none; 
+        }
+
+        .players-container.expanded .hidden-player {
+            display: block;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        .more-players-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            background: linear-gradient(135deg, var(--color-accent), #ffed4e);
+            color: var(--color-dark);
+            border: none;
+            border-radius: 15px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .more-players-btn:hover {
+            background: linear-gradient(135deg, #ffed4e, var(--color-accent));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-info i {
+            color: var(--color-accent);
+            font-size: 1.3rem;
+        }
+
+        .contact-info strong {
+            color: var(--color-secondary-accent);
+            font-weight: 700;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #000000, #0a0a0a);
+            color: var(--color-text-subtle);
+            padding: 60px 8%;
+            margin-top: 80px;
+            border-top: 3px solid;
+            border-image: linear-gradient(90deg, var(--color-accent), var(--color-secondary-accent), var(--color-accent)) 1;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 25px;
+        }
+
+        .footer-socials a {
+            color: var(--color-light);
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .footer-socials a:hover {
+            color: var(--color-accent);
+            transform: translateY(-5px) scale(1.1);
+            border-color: var(--color-accent);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .footer-info {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: var(--color-text-subtle);
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+            margin: 60px 0;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 20px;
+                gap: 20px;
+            }
+            
+            .navbar-links {
+                gap: 20px;
+            }
+            
+            .navbar-links a {
+                font-size: 0.85rem;
+            }
+            
+            header h1 {
+                font-size: 3.5rem;
+                letter-spacing: 2px;
+            }
+            
+            header p {
+                font-size: 1.1rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .card {
+                padding: 35px 25px;
+            }
+            
+            .portfolio-container,
+            .players-container,
+            .hobbies-grid { /* Responsive grid untuk hobi */
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                width: 92%;
+                margin: 50px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="navbar-logo">
+        <a href="#home">BIMA.DEV</a>
+    </div>
+    <div class="navbar-links">
+        <a href="#about">Tentang</a>
+        <a href="#services">Layanan</a>
+        <a href="#portfolio">Portofolio</a>
+        <a href="#hobbies">Hobi</a> 
+        <a href="#players">Bola</a>
+        <a href="#contact">Kontak</a>
+    </div>
+</nav>
+
+<header id="home">
+    <h1>JIMBOND</h1>
+    <p>Front-End & Back-End Developer</p>
+    <p>sorry you're not sigma 🤫</p>
+</header>
+
+<div class="section">
+
+<div class="card" id="about">
+    <h2>Tentang Saya 👤</h2>
+    
+    <h3>👋 Perkenalan Singkat</h3>
+    <p>Saya Adnan Bima, seorang <strong>Front-End dan Back-End Developer</strong> dengan fokus pada pembuatan aplikasi web Full-Stack yang cepat, skalabel, dan memiliki pengalaman pengguna (UX) yang optimal. Saya bersemangat menciptakan solusi digital yang elegan dan berkinerja tinggi.</p>
+
+    <h3>📋 Data Diri Dasar</h3>
+    <ul>
+        <li><i class="fas fa-user-circle"></i> Nama Panggilan: Bima</li>
+        <li><i class="fas fa-briefcase"></i> Pendidikan: Politenik Negeri Semarang</li>
+        <li><i class="fas fa-location-arrow"></i> Domisili: Semarang, Indonesia</li>
+        <li><i class="fas fa-envelope"></i> Email: kamu@example.com</li>
+    </ul>
+
+    <h3>🔧 Keahlian & Teknologi (Stack)</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 20px;">
+        <span class="skill-tag">HTML5/CSS3</span>
+        <span class="skill-tag">JavaScript (ES6+)</span>
+        <span class="skill-tag">React.js / Next.js (Front-End)</span>
+        <span class="skill-tag">Node.js / Express (Back-End)</span>
+        <span class="skill-tag">MySQL / PostgreSQL</span>
+        <span class="skill-tag">Git & CI/CD</span>
+    </div>
+</div>
+
+<hr>
+
+<div class="card" id="services">
+    <h2>Layanan & Spesialisasi 🛠️</h2>
+    <p>Saya menawarkan layanan penuh dari sisi tampilan hingga logika server, memastikan produk Anda berjalan mulus di setiap lapisan.</p>
+
+    <div class="portfolio-container">
+        <div class="portfolio-card">
+            <div class="portfolio-icon"><i class="fas fa-palette"></i></div>
+            <div class="portfolio-content">
+                <h3 class="portfolio-title">Front-End Development (Tampilan)</h3>
+                <p class="portfolio-desc">Menciptakan antarmuka pengguna (UI) yang menarik, responsif, dan memberikan pengalaman pengguna (UX) terbaik menggunakan React/Next.js.</p>
+            </div>
+        </div>
+        
+        <div class="portfolio-card">
+            <div class="portfolio-icon"><i class="fas fa-server"></i></div>
+            <div class="portfolio-content">
+                <h3 class="portfolio-title">Back-End Development (Server)</h3>
+                <p class="portfolio-desc">Membangun API yang aman dan skalabel, mengelola database (SQL/NoSQL), dan mengimplementasikan logika bisnis yang kuat.</p>
+            </div>
+        </div>
+        
+        <div class="portfolio-card">
+            <div class="portfolio-icon"><i class="fas fa-code-branch"></i></div>
+            <div class="portfolio-content">
+                <h3 class="portfolio-title">Integrasi Full-Stack</h3>
+                <p class="portfolio-desc">Mengintegrasikan tampilan depan dan belakang secara mulus, serta deployment/hosting menggunakan Git dan CI/CD.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr>
+
+<div class="card" id="portfolio">
+    <h2>Proyek Saya</h2>
+    <p>Di profil GitHub saya, Anda akan menemukan beragam proyek yang menampilkan keahlian **Front-End (React, Next.js)** dan **Back-End (Node.js, database)**.</p>
+    
+    <p>Repositori yang ada mencakup proyek Full-Stack, API skalabel, dan solusi UI/UX yang dioptimalkan. Semua kode ditulis dengan standar kebersihan tinggi dan didokumentasikan dengan baik untuk menunjukkan kualitas kerja saya.</p>
+    
+    <div style="text-align: center; margin-top: 50px;">
+        
+        <a href="https://github.com/BimaNakMeletup" target="_blank" 
+           class="cv-download-btn" 
+           style="background: linear-gradient(135deg, var(--color-secondary-accent), #33c6ff); 
+                  color: var(--color-dark); 
+                  box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4); 
+                  border: 2px solid var(--color-secondary-accent);
+                  font-size: 1.25rem;">
+            <i class="fab fa-github"></i> Kunjungi Semua Proyek di GitHub
+        </a>
+    </div>
+</div>
+
+<hr>
+
+<div class="card" id="hobbies">
+    <h2>Hobi & Minat 🕹️</h2>
+    <p>Di luar menulis kode, berikut adalah beberapa hal yang saya sukai yang membantu menyeimbangkan hidup dan meningkatkan kreativitas:</p>
+
+    <div class="hobbies-grid">
+        <div class="hobby-item">
+            <div class="hobby-icon"><i class="fas fa-football-ball"></i></div>
+            <h4>Futsal & Sepak Bola</h4>
+            <p>Membantu melatih kerja tim, fokus, dan strategi cepat di bawah tekanan.</p>
+        </div>
+        <div class="hobby-item">
+            <div class="hobby-icon"><i class="fas fa-headphones"></i></div>
+            <h4>Mendengarkan Musik</h4>
+            <p>Khususnya genre EDM dan Lo-Fi, untuk fokus saat coding atau relaksasi setelah bekerja.</p>
+        </div>
+        <div class="hobby-item">
+            <div class="hobby-icon"><i class="fas fa-camera"></i></div>
+            <h4>Fotografi Amatir</h4>
+            <p>Melatih mata untuk komposisi, detail, dan estetika, yang sangat berguna dalam desain Front-End.</p>
+        </div>
+        <div class="hobby-item">
+            <div class="hobby-icon"><i class="fas fa-globe-europe"></i></div>
+            <h4>Mengikuti Dunia Sepak Bola</h4>
+            <p>Menganalisis perkembangan taktik, statistik pemain, dan berita transfer global, melatih analisis dan prediksi data.</p>
+        </div>
+        </div>
+</div>
+<hr>
+
+<div class="card" id="resume">
+    <h2>Siap untuk Langkah Berikut? 🚀</h2>
+    <p>Jika Anda tertarik dengan latar belakang dan keahlian Front-End serta Back-End saya secara lebih detail, silakan unduh Resume saya di bawah ini.</p>
+    
+    <a href="https://drive.google.com/file/d/1_RcMwMcV4ARKib5OoWvaN4wSivAuKXBi/view?usp=sharing" download class="cv-download-btn">
+        <i ></i> Lihat CV Saya
+    </a>
+</div>
+
+<hr>
+
+<div class="card" id="players">
+    <h2>Top 10 Legenda Dunia Bola</h2>
+    <p>Sama seperti dalam pengembangan, dibutuhkan kombinasi <strong>teknik, visi, dan konsistensi</strong> untuk mencapai puncak. Berikut adalah para maestro di lapangan hijau:</p>
+
+    <div class="players-container" id="playersContainer">
+        <a href="messi.html#players" class="player-link">
+            <div class="player-card">
+                <img src="messi2.webp" alt="Lionel Messi">
+                <div class="player-content">
+                    <span class="tag">GOAATTTTT</span>
+                    <div class="player-name">Lionel Messi</div>
+                    <div class="player-desc">Dribbling, visi, dan kreativitas terhebat. Peraih 8 Ballon d'Or.</div>
+                    <div class="player-footer">
+                        <small>2004 - Now</small>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <a href="ronaldo.html#players" class="player-link ">
+            <div class="player-card">
+                <img src="ronaldo3.webp" alt="Cristiano Ronaldo">
+                <div class="player-content">
+                    <span class="tag">GOAT no.2</span>
+                    <div class="player-name">Cristiano Ronaldo</div>
+                    <div class="player-desc">Mesin gol dengan dedikasi fisik dan mental yang luar biasa.</div>
+                    <div class="player-footer">
+                        <small>2003 - Now</small>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <a href="maradona.html#players" class="player-link">
+            <div class="player-card">
+                <img src="maradona.jpeg" alt="Diego Maradona">
+                <div class="player-content">
+                    <span class="tag">Teknik Jalanan</span>
+                    <div class="player-name">Diego Maradona</div>
+                    <div class="player-desc">Ikon Argentina. Bakat alami yang tak terhentikan di lapangan.</div>
+                    <div class="player-footer">
+                        <small>1976 - 1997</small>
+                    </div>
+                </div>
+            </div>
+        </a>
+        
+        <a href="pele.html#players" class="player-link hidden-player">
+            <div class="player-card">
+                <img src="pele1.webp" alt="Pelé">
+                <div class="player-content">
+                    <span class="tag">Sang Raja</span>
+                    <div class="player-name">Pelé</div>
+                    <div class="player-desc">Satu-satunya yang memenangkan 3 Piala Dunia. Total Footballer pertama.</div>
+                    <div class="player-footer">
+                        <small>1957 - 1977</small>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <a href="anthony.html#players" class="player-link hidden-player">
+            <div class="player-card">
+                <img src="anthony1.jpeg" alt="King Anthony Santos"> 
+                <div class="player-content">
+                    <span class="tag" style="background: rgba(0, 212, 255, 0.2); border-color: var(--color-secondary-accent); color: var(--color-secondary-accent);">GOAT NOMER 11</span>
+                    <div class="player-name">King Anthony Santos</div>
+                    <div class="player-desc">Bintang muda dengan dribbling khas dan potensi tak terbatas di sayap.</div>
+                    <div class="player-footer">
+                        <small>2019 - Now</small>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <a href="mudryk.html#players" class="player-link hidden-player">
+            <div class="player-card">
+                <img src="mudryk1.webp" alt="Lord Mudryk"> 
+                <div class="player-content">
+                    <span class="tag">GOAT NOMER 12</span>
+                    <div class="player-name">Lord Mudryk</div>
+                    <div class="player-desc">Kecepatan kilat dan pemain sayap dinamis. Masa depan sepak bola Ukraina.</div>
+                    <div class="player-footer">
+                        <small>2020 - Now</small>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <a href="johan.html#players" class="player-link hidden-player">
+            <div class="player-card">
+                <img src="johan1.jpg" alt="Johan Cruyff">
+                <div class="player-content">
+                    <span class="tag">Arsitek Sepak Bola</span>
+                    <div class="player-name">Johan Cruyff</div>
+                    <div class="player-desc">Pencetus filosofi Total Football yang fundamental bagi modernitas.</div>
+                    <div class="player-footer">
+                        <small>1964 - 1984</small>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <a href="RonaldoNazario.html#players" class="player-link hidden-player">
+            <div class="player-card">
+                <img src="r91.webp" alt="Ronaldo Nazário (R9)">
+                <div class="player-content">
+                    <span class="tag">Fenomena Striker</span>
+                    <div class="player-name">Ronaldo Nazário (R9)</div>
+                    <div class="player-desc">Striker paling berbakat alami, kecepatan dan penyelesaian mematikan.</div>
+                    <div class="player-footer">
+                        <small>1993 - 2011</small>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <a href="ronaldinho.html#players" class="player-link hidden-player">
+            <div class="player-card">
+                <img src="ronaldinho.jpg" alt="Ronaldinho">
+                <div class="player-content">
+                    <span class="tag">Sihir Lapangan</span>
+                    <div class="player-name">Ronaldinho</div>
+                    <div class="player-desc">Pesulap sepak bola, membawa kegembiraan dan skill yang tak terduga.</div>
+                    <div class="player-footer">
+                        <small>1998 - 2015</small>
+                    </div>
+                </div>
+            </div>
+        </a>
+
+        <a href="franz.html#players" class="player-link hidden-player">
+            <div class="player-card">
+                <img src="franz.jpg" alt="Franz Beckenbauer">
+                <div class="player-content">
+                    <span class="tag">Der Kaiser</span>
+                    <div class="player-name">Franz Beckenbauer</div>
+                    <div class="player-desc">Penemu peran sweeper modern. Pemimpin yang elegan dan dominan.</div>
+                    <div class="player-footer">
+                        <small>1964 - 1983</small>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <button class="more-players-btn" id="togglePlayersBtn">
+        Lihat Semua Pemain (8 Lainnya)
+    </button>
+</div>
+
+<hr>
+
+<div class="card" id="contact">
+    <h2>Kontak dan Kolaborasi 🤝</h2>
+    <p>Mari diskusikan proyek Anda. Saya siap bekerja sama dalam pengembangan web Full-Stack.</p>
+    <div class="contact-info" style="margin-top: 25px;">
+        <p><i class="fas fa-envelope"></i> Email: <strong>adnan.43323203@mhs.polines.ac.id</strong></p>
+        <p><i class="fab fa-whatsapp"></i> Nomor Wa Jokowi: <strong>+62 895-2686-1571</strong></p>
+    </div>
+</div>
+
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-socials">
+            <a href="https://instagram.com/Bima_sukaturu" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://github.com/BimaNakMeletup" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+        <p>Portofolio Juara | 2025 © Dibuat dengan semangat dan kode yang bersih.</p>
+        <div class="footer-info">
+            Design dan Kode oleh <strong>Adnan Bima</strong>.
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const container = document.getElementById('playersContainer');
+        const toggleBtn = document.getElementById('togglePlayersBtn');
+        const hiddenPlayers = container.querySelectorAll('.hidden-player');
+        const totalHidden = hiddenPlayers.length;
+
+        toggleBtn.addEventListener('click', function() {
+            container.classList.toggle('expanded');
+
+            if (container.classList.contains('expanded')) {
+                toggleBtn.textContent = 'Sembunyikan Pemain';
+            } else {
+                toggleBtn.textContent = 'Lihat Semua Pemain (' + totalHidden + ' Lainnya)';
+            }
+        });
+        
+        if (totalHidden > 0) {
+            toggleBtn.textContent = 'Lihat Semua Pemain (' + totalHidden + ' Lainnya)';
+        } else {
+            toggleBtn.style.display = 'none';
+        }
+    });
+</script>
+
+</body>
+</html>

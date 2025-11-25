@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cristiano Ronaldo - Detail Profil | Mesin Gol</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Palet Warna CR7: Merah, Hitam, dan Emas */
+        :root {
+            --color-dark: #0F0F0F; /* Background Darker */
+            --color-card-bg: #1A1A1A; /* Card Background solid */
+            --color-light: #F9F9F9; /* Near White Text */
+            --color-accent: #C70039; /* Crimson Red (Power & Intensity) */
+            --color-secondary-accent: #ffd900; /* Gold (Victory) */
+            --color-text-subtle: #AAAAAA;
+            --shadow-dark: rgba(0, 0, 0, 0.9);
+            --shadow-light: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            /* Background yang lebih tegas */
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.95)),
+                /* Ganti 'cr7_background.jpg' dengan URL gambar yang sebenarnya */
+                url('cr7_background.jpg') no-repeat center center fixed; 
+            background-size: cover;
+            color: var(--color-light);
+            line-height: 1.7;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1000px;
+            background: var(--color-card-bg);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 
+                8px 8px 15px var(--shadow-dark), 
+                -8px -8px 15px var(--shadow-light); 
+            margin: 40px auto;
+        }
+
+        /* --- BACK BUTTON --- */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--color-accent); /* Merah */
+            color: var(--color-light);
+            padding: 12px 25px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: 800;
+            margin-bottom: 40px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(199, 0, 57, 0.5); 
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+        .back-button:hover {
+            background-color: var(--color-secondary-accent); /* Emas saat hover */
+            color: var(--color-dark);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--color-secondary-accent);
+        }
+        
+        /* --- PROFILE HERO (SPLIT LAYOUT BARU) --- */
+        .profile-hero {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid var(--color-accent);
+        }
+
+        .hero-image {
+            flex-shrink: 0;
+        }
+
+        .hero-image img {
+            width: 250px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 5px solid var(--color-accent); /* Emas */
+            box-shadow: 0 10px 30px var(--shadow-dark), 0 0 25px rgba(255, 0, 0, 0.6);
+        }
+        
+        .hero-info h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.8rem;
+            font-weight: 900;
+            color: var(--color-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .hero-info p {
+            font-size: 1.4rem;
+            color: var(--color-accent);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        /* Statistik Cepat */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stat-item {
+            background: #282828;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border-bottom: 3px solid var(--color-secondary-accent);
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+        
+        .stat-item .value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--color-secondary-accent);
+            line-height: 1;
+        }
+        
+        .stat-item .label {
+            font-size: 0.8rem;
+            color: var(--color-text-subtle);
+            margin-top: 5px;
+        }
+
+        /* --- SECTION TITLE --- */
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            color: var(--color-accent); /* Merah */
+            margin-top: 50px;
+            margin-bottom: 30px;
+            font-weight: 800;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 120px;
+            height: 4px;
+            background: var(--color-secondary-accent); /* Emas */
+            border-radius: 2px;
+        }
+        
+        .content-block p {
+            font-size: 1.05rem;
+            color: var(--color-text-subtle);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .content-block p strong {
+             color: var(--color-light);
+        }
+
+        /* --- TABBED NAVIGATION (PENGGANTI ACCORDION) --- */
+        .tabs-navigation {
+            display: flex;
+            gap: 10px;
+            border-bottom: 3px solid #333;
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+        
+        .tab-button {
+            padding: 12px 25px;
+            background: transparent;
+            border: none;
+            color: var(--color-text-subtle);
+            font-weight: 600;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            outline: none;
+            flex-shrink: 0;
+        }
+        
+        .tab-button:hover {
+            color: var(--color-light);
+        }
+
+        .tab-button.active {
+            color: var(--color-secondary-accent);
+        }
+        
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--color-accent);
+            box-shadow: 0 0 10px var(--color-accent);
+        }
+        
+        .tab-panel {
+            display: none;
+            padding: 10px 0;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .tab-panel ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .tab-panel ul li {
+            background: #222;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 5px solid var(--color-secondary-accent);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+            font-size: 1rem;
+            transition: transform 0.2s;
+        }
+        
+        .tab-panel ul li:hover {
+            transform: translateX(5px);
+        }
+
+        .tab-panel ul li strong {
+            color: var(--color-accent);
+        }
+
+        /* --- CAREER GRID (PENGGANTI TIMELINE) --- */
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .club-card {
+            background: #252525;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border-top: 4px solid var(--color-secondary-accent);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .club-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: var(--color-accent);
+            box-shadow: 0 8px 15px rgba(199, 0, 57, 0.4);
+        }
+
+        .club-card .club-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--color-light);
+            margin-bottom: 5px;
+        }
+
+        .club-card .duration {
+            font-size: 0.9rem;
+            color: var(--color-secondary-accent);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .club-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--color-accent);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 900px) {
+            .profile-hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-info {
+                text-align: center;
+            }
+            .stats-grid {
+                justify-content: center;
+                max-width: 400px;
+                margin: 20px auto 0;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            .hero-info h1 {
+                font-size: 3rem;
+            }
+            .hero-info p {
+                font-size: 1.2rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="profile-hero">
+        <div class="hero-image">
+             <img src="ronaldo2.jpg" alt="Foto Cristiano Ronaldo"> 
+        </div>
+        <div class="hero-info">
+            <h1>CRISTIANO <strong>RONALDO</strong></h1>
+            <p>Penyerang • Al Nassr • Portugal</p>
+            
+            <h3 style="color: var(--color-text-subtle); margin-top: 30px; font-weight: 600;">Statistik Kunci Sepanjang Karier:</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="value">5</div>
+                    <div class="label">Liga Champions</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value">887+</div>
+                    <div class="label">Total Gol Karier</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value">5</div>
+                    <div class="label">Ballon d'Or</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value">200+</div>
+                    <div class="label">Caps Portugal</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Biografi Singkat</h2>
+    <div class="content-block">
+        <p>Cristiano Ronaldo dos Santos Aveiro, dikenal sebagai CR7, adalah salah satu pesepakbola paling berprestasi dan terkenal di dunia. Ia memegang rekor sebagai **pencetak gol terbanyak sepanjang masa** di kancah internasional (Portugal) dan Liga Champions UEFA. Dikenal karena dedikasi, kebugaran fisik, dan kemampuan mencetak gol yang luar biasa, Ronaldo adalah simbol dari **kerja keras** yang tak kenal lelah untuk mencapai kehebatan.</p>
+    </div>
+
+    <h2 class="section-title">Prestasi & Rekor</h2>
+    
+    <div class="tabs-navigation">
+        <button class="tab-button active" data-tab="trophies"><i class="fas fa-trophy"></i> Piala Klub</button>
+        <button class="tab-button" data-tab="records"><i class="fas fa-medal"></i> Rekor Dunia</button>
+        <button class="tab-button" data-tab="individual"><i class="fas fa-star"></i> Penghargaan Individu</button>
+    </div>
+    
+    <div class="tabs-content">
+        <div id="trophies" class="tab-panel active">
+            <ul>
+                <li>**5x Liga Champions UEFA** (1x Man Utd, 4x Real Madrid)</li>
+                <li>**4x Piala Dunia Antarklub FIFA** (1x Man Utd, 3x Real Madrid)</li>
+                <li>**3x Liga Inggris** (Manchester United)</li>
+                <li>**2x La Liga** (Real Madrid)</li>
+                <li>**2x Serie A** (Juventus)</li>
+                <li>**1x Piala Eropa UEFA** (Portugal)</li>
+            </ul>
+        </div>
+        
+        <div id="records" class="tab-panel">
+            <ul>
+                <li>Pencetak gol terbanyak sepanjang masa di sepak bola profesional (**887+ gol**).</li>
+                <li>Pencetak gol terbanyak sepanjang masa di Liga Champions UEFA (**140+ gol**).</li>
+                <li>Pemain pertama yang mencetak gol di **5 Piala Dunia FIFA** yang berbeda.</li>
+                <li>Pemain dengan penampilan terbanyak di Liga Champions UEFA.</li>
+            </ul>
+        </div>
+
+        <div id="individual" class="tab-panel">
+            <ul>
+                <li>**5x Ballon d'Or** (2008, 2013, 2014, 2016, 2017)</li>
+                <li>**4x Sepatu Emas Eropa** (2008, 2011, 2014, 2015)</li>
+                <li>FIFA World Player of the Year/The Best FIFA Men's Player (2008, 2016, 2017)</li>
+                <li>Pencetak Gol Internasional Terbanyak Sepanjang Masa.</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2 class="section-title">Perjalanan Karier</h2>
+    
+    <div class="career-grid">
+        
+        <div class="club-card">
+            <div class="icon">🇵🇹</div>
+            <div class="club-name">Sporting Lisbon</div>
+            <div class="duration">2002 - 2003</div>
+            <p style="font-size: 0.95rem; color: var(--color-text-subtle);">Awal karier profesional di Portugal.</p>
+        </div>
+        
+        <div class="club-card">
+            <div class="icon">😈</div>
+            <div class="club-name">Manchester United</div>
+            <div class="duration">2003 - 2009 | 2021 - 2022</div>
+            <p style="font-size: 0.95rem; color: var(--color-text-subtle);">Perkembangan menjadi superstar global. Juara UCL & Ballon d'Or pertama.</p>
+        </div>
+        
+        <div class="club-card">
+            <div class="icon">👑</div>
+            <div class="club-name">Real Madrid</div>
+            <div class="duration">2009 - 2018</div>
+            <p style="font-size: 0.95rem; color: var(--color-text-subtle);">Puncak karier. Mencetak rekor gol dan memenangkan 4 UCL.</p>
+        </div>
+        
+        <div class="club-card">
+            <div class="icon">🦓</div>
+            <div class="club-name">Juventus</div>
+            <div class="duration">2018 - 2021</div>
+            <p style="font-size: 0.95rem; color: var(--color-text-subtle);">Menaklukkan Serie A dengan 2 gelar liga.</p>
+        </div>
+        
+        <div class="club-card">
+            <div class="icon">⚔️</div>
+            <div class="club-name">Al Nassr</div>
+            <div class="duration">2023 - Sekarang</div>
+            <p style="font-size: 0.95rem; color: var(--color-text-subtle);">Pemain bintang di Liga Pro Saudi.</p>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">Dedikasi & Gaya Bermain</h2>
+    <div class="content-block">
+        <p>Ronaldo adalah definisi dari **atlet total**. Gaya bermainnya berfokus pada kecepatan eksplosif, lompatan vertikal yang menakjubkan, dan kemampuan penyelesaian akhir yang tanpa cela menggunakan kedua kaki dan kepala. Reputasinya dibangun di atas **dedikasi ekstrem** pada kebugaran dan pola makan, yang memungkinkannya mempertahankan performa elit hingga usia lanjut.</p>
+    </div>
+
+    <a href="index.html" class="back-button">
+        <i class="fas fa-arrow-left"></i> KEMBALI
+    </a>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- JAVASCRIPT UNTUK TABBED NAVIGATION ---
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const targetTab = button.getAttribute('data-tab');
+
+                // Hapus kelas 'active' dari semua tombol dan panel
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabPanels.forEach(panel => panel.classList.remove('active'));
+
+                // Tambahkan kelas 'active' ke tombol yang diklik dan panel target
+                button.classList.add('active');
+                document.getElementById(targetTab).classList.add('active');
+            });
+        });
+
+        // Pastikan tab pertama aktif saat dimuat
+        if (tabButtons.length > 0 && !document.querySelector('.tab-button.active')) {
+             tabButtons[0].classList.add('active');
+             tabPanels[0].classList.add('active');
+        }
+    });
+</script>
+
+</body>
+</html>

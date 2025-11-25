@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diego Maradona - Detail Profil | Sang Maestro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Merriweather:wght@400;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Palet Warna Maradona: Biru Langit Argentina, Emas Kusam, Merah Tua */
+        :root {
+            --color-dark: #121212; /* Hampir hitam */
+            --color-card-bg: #1C1C1C; /* Background kartu sedikit lebih terang */
+            --color-light: #EFEFEF; /* Teks putih off-white */
+            --color-argentina-blue: #7CB9E8; /* Biru langit Argentina yang sedikit vintage */
+            --color-gold-vintage: #DAA520; /* Goldenrod - Emas kusam */
+            --color-red-passion: #B22222; /* Firebrick - Merah tua, berani */
+            --color-text-subtle: #9E9E9E;
+            --shadow-strong: rgba(0, 0, 0, 0.8);
+            --shadow-subtle: rgba(255, 255, 255, 0.03);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Merriweather', serif; /* Font dengan karakter vintage */
+        }
+
+        body {
+            background-color: var(--color-dark);
+            color: var(--color-light);
+            line-height: 1.7;
+            padding: 0; /* Padding di-handle oleh section */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            overflow-x: hidden; /* Hindari scroll horizontal */
+        }
+
+        /* --- PARALLAX BACKGROUND --- */
+        .parallax-section {
+            width: 100%;
+            height: 500px; /* Tinggi default untuk efek parallax */
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url('maradona_bg.jpg') no-repeat center center; /* Ganti dengan gambar Maradona yang ikonik */
+            background-size: cover;
+            background-attachment: fixed; /* Kunci untuk efek parallax */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
+            position: relative;
+        }
+
+        .parallax-section h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 6rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--color-gold-vintage);
+            animation: fadeInScale 1.5s ease-out forwards;
+        }
+        
+        .parallax-section p {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-top: 15px;
+            color: var(--color-argentina-blue);
+            animation: fadeInScale 2s ease-out forwards;
+            animation-delay: 0.5s;
+            opacity: 0;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .container {
+            width: 95%;
+            max-width: 900px;
+            background: var(--color-card-bg);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 15px 40px var(--shadow-strong);
+            margin: -100px auto 40px auto; /* Menaikkan container di atas parallax */
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* --- BACK BUTTON VINTAGE --- */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--color-red-passion);
+            color: var(--color-light);
+            padding: 12px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-bottom: 40px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(178, 34, 34, 0.6);
+            font-size: 1rem;
+            text-transform: uppercase;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .back-button:hover {
+            background-color: var(--color-gold-vintage);
+            color: var(--color-dark);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(218, 165, 32, 0.7);
+        }
+        
+        /* --- PROFILE HEADER/HERO (Untuk Konten Dalam Container) --- */
+        .profile-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 2px dashed var(--color-text-subtle);
+        }
+
+        .profile-header img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid var(--color-argentina-blue);
+            box-shadow: 0 0 25px rgba(124, 185, 232, 0.7), 0 0 50px rgba(124, 185, 232, 0.3);
+            margin-bottom: 25px;
+            transition: transform 0.4s ease;
+        }
+        
+        .profile-header:hover img {
+            transform: rotate(-5deg) scale(1.05);
+        }
+
+        .profile-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--color-gold-vintage);
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.7);
+        }
+        
+        .profile-header p {
+            font-family: 'Merriweather', serif;
+            font-size: 1.4rem;
+            color: var(--color-red-passion);
+            font-weight: 700;
+        }
+
+        /* --- SECTION TITLE BERKARAKTER --- */
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.8rem;
+            color: var(--color-argentina-blue); 
+            margin-top: 60px;
+            margin-bottom: 30px;
+            font-weight: normal; /* Bebas Neue sudah tebal */
+            position: relative;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background: var(--color-gold-vintage);
+            border-radius: 2px;
+            box-shadow: 0 0 10px var(--color-gold-vintage);
+        }
+        
+        .content-block p {
+            font-size: 1.1rem;
+            color: var(--color-text-subtle);
+            line-height: 1.9;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .content-block p strong {
+             color: var(--color-light);
+        }
+
+        /* --- HIGHLIGHTS LIST (Pengganti Accordion/Tabs) --- */
+        .highlights-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 30px;
+        }
+        
+        .highlights-list li {
+            background: #282828;
+            padding: 20px 25px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 6px solid var(--color-red-passion);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .highlights-list li:hover {
+            transform: translateX(10px);
+            border-color: var(--color-gold-vintage);
+        }
+        
+        .highlights-list li .icon {
+            font-size: 2.2rem;
+            color: var(--color-gold-vintage);
+            flex-shrink: 0;
+            text-shadow: 0 0 8px rgba(218, 165, 32, 0.7);
+        }
+        
+        .highlights-list li .text-content {
+            flex-grow: 1;
+        }
+
+        .highlights-list li strong {
+            color: var(--color-argentina-blue);
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 5px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .highlights-list li span {
+            font-size: 1rem;
+            color: var(--color-text-subtle);
+        }
+
+        /* --- CLUB CARDS (FLOATING EFFECT) --- */
+        .club-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 35px;
+            margin-top: 40px;
+        }
+
+        .club-card-maradona {
+            background: #222222;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden; /* Penting untuk pseudo-element */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .club-card-maradona:hover {
+            transform: translateY(-8px) rotate(-2deg) scale(1.03);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.8), 0 0 15px var(--color-argentina-blue);
+            border-color: var(--color-argentina-blue);
+        }
+
+        .club-card-maradona::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 80px;
+            height: 80px;
+            background: var(--color-red-passion);
+            transform: rotate(45deg);
+            opacity: 0.7;
+            transition: all 0.4s ease;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+            z-index: 0;
+        }
+
+        .club-card-maradona:hover::before {
+            background: var(--color-gold-vintage);
+            transform: rotate(15deg) scale(1.1);
+            opacity: 0.8;
+        }
+
+        .club-card-maradona .content {
+            position: relative; /* Pastikan konten di atas pseudo-element */
+            z-index: 1;
+        }
+
+        .club-card-maradona .logo-icon {
+            font-size: 3rem;
+            color: var(--color-argentina-blue);
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(124, 185, 232, 0.5);
+        }
+
+        .club-card-maradona .club-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: var(--color-light);
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .club-card-maradona .duration {
+            font-size: 1rem;
+            color: var(--color-gold-vintage);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .club-card-maradona p {
+            font-size: 0.95rem;
+            color: var(--color-text-subtle);
+            line-height: 1.6;
+        }
+
+        /* --- ICONIC MOMENTS GALLERY --- */
+        .iconic-moments {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .moment-card {
+            background: #222222;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+        
+        .moment-card:hover {
+            transform: translateY(-5px) scale(1.02);
+        }
+
+        .moment-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--color-gold-vintage);
+        }
+        
+        .moment-card .info {
+            padding: 18px;
+        }
+        
+        .moment-card .info h5 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--color-argentina-blue);
+            margin-bottom: 8px;
+        }
+        
+        .moment-card .info p {
+            font-size: 0.9rem;
+            color: var(--color-text-subtle);
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .parallax-section {
+                height: 350px;
+            }
+            .parallax-section h1 {
+                font-size: 4rem;
+            }
+            .parallax-section p {
+                font-size: 1.5rem;
+            }
+            .container {
+                padding: 30px;
+                margin-top: -80px;
+            }
+            .profile-header h1 {
+                font-size: 3rem;
+            }
+            .profile-header p {
+                font-size: 1.2rem;
+            }
+            .section-title {
+                font-size: 2.2rem;
+            }
+            .club-cards-grid, .iconic-moments {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="parallax-section">
+    <div>
+        <h1>MARADONA</h1>
+        <p>"El Pibe de Oro"</p>
+    </div>
+</div>
+
+<div class="container">
+
+
+    <div class="profile-header">
+        <img src="maradona.jpeg" alt="Foto Diego Maradona"> 
+        <h1>DIEGO ARMANDO <strong>MARADONA</strong></h1>
+        <p>Gelandang Serang • Legenda Argentina</p>
+    </div>
+
+    <h2 class="section-title">Sang Maestro</h2>
+    <div class="content-block">
+        <p>Diego Armando Maradona, dijuluki **"El Pibe de Oro" (Si Anak Emas)**, adalah seorang pesepakbola dan manajer asal Argentina yang secara luas dianggap sebagai salah satu pemain terhebat sepanjang masa. Kecerdikan, kontrol bola yang tak tertandingi, dan kemampuan dribblingnya yang memukau membuatnya menjadi ikon global. Kariernya ditandai dengan momen-momen brilian dan juga kontroversi, namun warisannya sebagai seorang jenius sepak bola tetap tak tergoyahkan.</p>
+        <p>Ia memimpin Argentina meraih kemenangan di **Piala Dunia FIFA 1986** yang legendaris, di mana ia mencetak dua gol paling ikonik dalam sejarah sepak bola: **"Hand of God"** dan **"Goal of the Century"**.</p>
+    </div>
+
+    <h2 class="section-title">Momen & Prestasi Ikonik</h2>
+    <ul class="highlights-list">
+        <li>
+            <div class="icon"><i class="fas fa-trophy"></i></div>
+            <div class="text-content">
+                <strong>Piala Dunia FIFA 1986</strong>
+                <span>Kapten Argentina meraih trofi Piala Dunia, penampilan paling dominan seorang individu dalam sejarah turnamen.</span>
+            </div>
+        </li>
+        <li>
+            <div class="icon"><i class="fas fa-futbol"></i></div>
+            <div class="text-content">
+                <strong>"Goal of the Century"</strong>
+                <span>Dribel dari tengah lapangan melewati lima pemain Inggris di Piala Dunia 1986.</span>
+            </div>
+        </li>
+        <li>
+            <div class="icon"><i class="fas fa-hand-fist"></i></div>
+            <div class="text-content">
+                <strong>"Hand of God"</strong>
+                <span>Gol kontroversial melawan Inggris di Piala Dunia 1986, mencerminkan sisi nakal dan kecerdikannya.</span>
+            </div>
+        </li>
+        <li>
+            <div class="icon"><i class="fas fa-city"></i></div>
+            <div class="text-content">
+                <strong>Era Emas Napoli</strong>
+                <span>Memimpin Napoli meraih dua gelar Serie A (1987, 1990) dan Piala UEFA (1989), menjadikannya pahlawan abadi di kota itu.</span>
+            </div>
+        </li>
+    </ul>
+
+    <h2 class="section-title">Karier Klub & Internasional</h2>
+    <div class="club-cards-grid">
+        <div class="club-card-maradona">
+            <div class="content">
+                <div class="logo-icon">🇦🇷</div>
+                <div class="club-name">Argentinos Juniors</div>
+                <div class="duration">1976 - 1981</div>
+                <p>Debut profesional dan awal dari keajaiban.</p>
+            </div>
+        </div>
+        <div class="club-card-maradona">
+            <div class="content">
+                <div class="logo-icon">🔵🔴</div>
+                <div class="club-name">Boca Juniors</div>
+                <div class="duration">1981 - 1982, 1995 - 1997</div>
+                <p>Klub favoritnya, memenangkan gelar Metropolitano.</p>
+            </div>
+        </div>
+        <div class="club-card-maradona">
+            <div class="content">
+                <div class="logo-icon">🔴🔵</div>
+                <div class="club-name">FC Barcelona</div>
+                <div class="duration">1982 - 1984</div>
+                <p>Meskipun singkat, menunjukkan kilasan kejeniusan.</p>
+            </div>
+        </div>
+        <div class="club-card-maradona">
+            <div class="content">
+                <div class="logo-icon">💙🤍</div>
+                <div class="club-name">SSC Napoli</div>
+                <div class="duration">1984 - 1992</div>
+                <p>Masa paling ikonik, membawa Napoli meraih kejayaan historis.</p>
+            </div>
+        </div>
+        <div class="club-card-maradona">
+            <div class="content">
+                <div class="logo-icon">🇪🇸</div>
+                <div class="club-name">Sevilla</div>
+                <div class="duration">1992 - 1993</div>
+                <p>Kembali ke La Liga setelah Napoli.</p>
+            </div>
+        </div>
+        <div class="club-card-maradona">
+            <div class="content">
+                <div class="logo-icon">🇦🇷</div>
+                <div class="club-name">Tim Nasional Argentina</div>
+                <div class="duration">1977 - 1994</div>
+                <p>Memenangkan Piala Dunia 1986 sebagai kapten legendaris.</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Galeri Momen Ikonik</h2>
+    <div class="iconic-moments">
+        <div class="moment-card">
+            <img src="maradona86.webp" alt="Maradona Angkat Trofi Piala Dunia 1986">
+            <div class="info">
+                <h5>Piala Dunia 1986</h5>
+                <p>Maradona mengangkat trofi Jules Rimet setelah memimpin Argentina meraih kemenangan.</p>
+            </div>
+        </div>
+        <div class="moment-card">
+            <img src="hand_od_god.jpg" alt="Maradona mencetak gol 'Hand of God'">
+            <div class="info">
+                <h5>Hand of God</h5>
+                <p>Momen kontroversial namun tak terlupakan saat mencetak gol dengan tangan melawan Inggris.</p>
+            </div>
+        </div>
+        <div class="moment-card">
+            <img src="maradona_napoli.jpg" alt="Maradona di Napoli">
+            <div class="info">
+                <h5>Pahlawan Napoli</h5>
+                <p>Perayaan gelar Serie A pertama bersama SSC Napoli, dicintai oleh fans.</p>
+            </div>
+        </div>
+        <div class="moment-card">
+            <img src="maradona_dribbling.jpg" alt="Maradona Dribbling">
+            <div class="info">
+                <h5>Dribel Magis</h5>
+                <p>Maradona dikenal dengan kemampuan dribelnya yang memukau, mampu melewati banyak pemain.</p>
+            </div>
+        </div>
+    </div>
+
+    <a href="index.html" class="back-button" style="margin-top: 60px;">
+        <i class="fas fa-arrow-left"></i> KEMBALI
+    </a>
+</div>
+
+</body>
+</html>

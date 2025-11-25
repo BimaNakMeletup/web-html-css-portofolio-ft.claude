@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lionel Messi - Detail Profil | Legenda Sepak Bola</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        /* --- TIMELINE KEREN VERSI 2.0 (Lebih 3D & Berkilau) --- */
+.career-timeline {
+    margin-top: 25px;
+    /* Garis tebal dengan sedikit gradien atau glow untuk kedalaman */
+    border-left: 3px solid var(--color-secondary-accent); 
+    padding-left: 35px; /* Tambah padding agar ada jarak dari ikon */
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 45px; /* Jarak antar item lebih lega */
+}
+
+/* Titik Checkpoint (Default: Bola Sepak) */
+.timeline-item::before {
+    content: '⚽'; 
+    position: absolute;
+    left: -55px; /* Geser lebih jauh agar pas dengan padding baru */
+    top: -5px;
+    font-size: 1.8rem;
+    color: var(--color-accent); /* Aksen Emas pada ikon */
+    /* Memberi sedikit glow pada ikon untuk efek 3D */
+    text-shadow: 0 0 5px rgba(255, 195, 0, 0.7); 
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.4s;
+    z-index: 2; /* Pastikan ikon di atas garis */
+}
+
+/* Efek Hover (Ikon membesar dan berputar sedikit) */
+.timeline-item:hover::before {
+     transform: scale(1.15) rotate(15deg);
+     text-shadow: 0 0 10px var(--color-secondary-accent); /* Glow berubah ke Biru saat hover */
+}
+
+/* Titik Checkpoint Terakhir (Bintang) */
+.timeline-item:last-child::before {
+     content: '🏆'; /* Ganti bintang menjadi trofi, lebih keren untuk Timnas */
+     font-size: 2rem;
+     color: var(--color-accent);
+}
+
+.timeline-item h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.6rem;
+    color: var(--color-light); /* Judul klub putih untuk kontras */
+    margin-bottom: 5px;
+    transition: color 0.3s ease;
+}
+
+.timeline-item:hover h4 {
+    color: var(--color-accent); /* Judul klub berubah Emas saat hover */
+}
+
+.timeline-item span {
+    display: block;
+    font-size: 1rem;
+    color: var(--color-secondary-accent);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+/* Penjelasan/deskripsi tetap pada warna subtle */
+.timeline-item p { 
+    color: var(--color-text-subtle);
+    font-size: 1.05rem;
+}
+
+
+        /* Menggunakan palet warna elegan dari halaman utama */
+        :root {
+            --color-dark: #090909; /* Background Dark */
+            --color-card-bg: rgba(28, 28, 28, 0.95); /* Card Background (hampir solid) */
+            --color-light: #E0E0E0; /* Light Text */
+            --color-accent: #B8860B; /* Dark Goldenrod - Main Elegant Accent (Emas Tua) */
+            --color-secondary-accent: #0077B6; /* Royal Blue - Secondary Accent */
+            --color-text-subtle: #999999;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif; /* Font utama body */
+        }
+
+        body {
+            /* Overlay lebih gelap untuk fokus pada konten */
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)),
+                /* Catatan: Ganti 'messi4.jpg' dengan URL gambar yang sebenarnya */
+                url('messi4.jpg') no-repeat center center fixed; 
+            background-size: cover;
+            color: var(--color-light);
+            line-height: 1.7;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start; /* Konten dimulai dari atas */
+        }
+
+        .container {
+            width: 95%;
+            max-width: 850px;
+            background: var(--color-card-bg);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            margin: 40px auto;
+            border: 1px solid rgba(255, 255, 255, 0.05); /* Border sangat halus */
+        }
+
+        /* --- BACK BUTTON ELEGAN --- */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--color-secondary-accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 40px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 119, 182, 0.5);
+            font-size: 0.95rem;
+        }
+
+        .back-button:hover {
+            background-color: #005f93;
+            transform: translateY(-2px);
+        }
+
+        /* --- PROFILE HEADER --- */
+        .profile-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-header img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--color-accent); /* Emas Tua */
+            box-shadow: 0 0 15px rgba(184, 134, 11, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .profile-header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            color: var(--color-light); /* Judul putih agar fokus */
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        
+        .profile-header h1 strong {
+             color: var(--color-accent);
+        }
+
+        .profile-header p {
+            font-size: 1.1rem;
+            color: var(--color-text-subtle);
+            font-weight: 300;
+        }
+
+        /* --- SECTION TITLE --- */
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.1rem;
+            color: var(--color-accent); /* Emas Tua untuk Judul Bagian */
+            border-left: 0; /* Hapus border solid */
+            padding-left: 0;
+            margin-top: 50px;
+            margin-bottom: 25px;
+            font-weight: 700;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--color-secondary-accent);
+            border-radius: 2px;
+        }
+
+        .content-block p {
+            font-size: 1.05rem;
+            color: var(--color-light);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* --- ACCORDION REFINEMENT (LEBIH CLEAN) --- */
+        .accordion-item {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            background-color: #1A1A1A; /* Sedikit lebih solid */
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+        }
+        
+        .accordion-item:hover {
+            border-color: var(--color-accent);
+        }
+
+        .accordion-header {
+            background-color: #222222;
+            padding: 18px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--color-accent);
+            transition: background-color 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .accordion-header:hover {
+            background-color: #282828;
+            color: var(--color-light);
+        }
+
+        .accordion-header .icon {
+            font-size: 1rem;
+            transition: transform 0.3s ease;
+            color: var(--color-secondary-accent);
+        }
+
+        .accordion-header.active .icon {
+            transform: rotate(90deg);
+            color: var(--color-accent);
+        }
+
+        .accordion-content {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background-color: var(--color-card-bg);
+        }
+        
+        .accordion-content.show {
+            max-height: 500px;
+            padding: 20px 25px 30px 25px;
+        }
+        
+        .accordion-content ul {
+            list-style: disc; /* Mengganti none ke disc untuk keterbacaan */
+            padding-left: 25px;
+        }
+        
+        .accordion-content ul li {
+            padding: 8px 0;
+            font-size: 1rem;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+            color: var(--color-light);
+        }
+        
+        .accordion-content ul li:last-child {
+            border-bottom: none;
+        }
+        
+        .accordion-content ul li strong {
+            color: var(--color-accent);
+        }
+        
+        /* --- TIMELINE REFINEMENT --- */
+        .career-timeline {
+            margin-top: 20px;
+            border-left: 2px solid var(--color-secondary-accent); /* Garis biru yang lebih tipis */
+            padding-left: 25px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+        }
+
+        .timeline-item::before {
+            content: '•'; /* Menggunakan dot biasa sebagai ganti div bulat */
+            position: absolute;
+            left: -33px; /* Menggeser ke kiri garis */
+            top: -2px;
+            font-size: 2.5rem;
+            color: var(--color-accent);
+        }
+        
+        .timeline-item:last-child::before {
+             content: '★'; /* Bintang untuk item terakhir */
+             font-size: 1.8rem;
+             top: 4px;
+        }
+
+        .timeline-item h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            color: var(--color-light);
+            margin-bottom: 5px;
+        }
+        
+        .timeline-item:first-child h4 {
+            color: var(--color-accent); /* Memberi aksen emas pada klub paling penting */
+        }
+
+        .timeline-item span {
+            display: block;
+            font-size: 0.95rem;
+            color: var(--color-text-subtle);
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 25px;
+                margin: 20px auto;
+            }
+            .profile-header h1 {
+                font-size: 2.5rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="profile-header">
+        <img src="goatmessi.jpg" alt="Foto Lionel Messi">
+        <h1>Lionel Andrés <strong>Messi</strong></h1>
+        <p>Penyerang • Inter Miami CF • Argentina</p>
+    </div>
+
+    <h2 class="section-title">Biografi Singkat</h2>
+    <div class="content-block">
+        <p>Lionel Messi, sering dianggap sebagai pemain sepak bola terhebat sepanjang masa, adalah pesepakbola profesional Argentina yang bermain sebagai penyerang. Ia memegang rekor **8 Ballon d'Or**. Ia menghabiskan sebagian besar karirnya di Barcelona, memenangkan rekor 35 trofi, termasuk empat gelar Liga Champions UEFA. Di tingkat internasional, Messi adalah kapten tim nasional Argentina, yang memimpin mereka meraih kemenangan di **Copa América 2021** dan **Piala Dunia FIFA 2022**.</p>
+    </div>
+
+    <h2 class="section-title">Prestasi & Penghargaan Individual</h2>
+    <div class="content-block">
+        
+        <div class="accordion-item">
+            <div class="accordion-header" data-target="prestasi1">
+                <span><i class="fas fa-trophy"></i> Penghargaan Individu Utama</span>
+                <span class="icon fas fa-chevron-right"></span>
+            </div>
+            <div class="accordion-content" id="prestasi1">
+                <ul>
+                    <li>**8x Ballon d'Or** (2009, 2010, 2011, 2012, 2015, 2019, 2021, 2023) - *Rekor Dunia.*</li>
+                    <li>**6x Sepatu Emas Eropa** (Top Skor Liga Eropa, 2010, 2012, 2013, 2017, 2018, 2019) - *Rekor Dunia.*</li>
+                    <li>FIFA World Player of the Year/The Best FIFA Men's Player (2009, 2019, 2022).</li>
+                    <li>Laureus World Sportsman of the Year (2020, 2023).</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="accordion-item">
+            <div class="accordion-header" data-target="prestasi2">
+                <span><i class="fas fa-flag"></i> Pencapaian di Tim Nasional</span>
+                <span class="icon fas fa-chevron-right"></span>
+            </div>
+            <div class="accordion-content" id="prestasi2">
+                <ul>
+                    <li>**Piala Dunia FIFA Golden Ball** (Pemain Terbaik Turnamen, 2014, 2022) - *Satu-satunya yang meraih dua kali.*</li>
+                    <li>Copa América Best Player (2015, 2021).</li>
+                    <li>Pencetak Gol Terbanyak Sepanjang Masa Argentina.</li>
+                </ul>
+                <p style="margin-top: 15px; font-style: italic; color: var(--color-text-subtle);">
+                    Messi memenangkan Piala Dunia FIFA 2022, menjadi puncak karier internasionalnya.
+                </p>
+            </div>
+        </div>
+        
+        <div class="accordion-item">
+            <div class="accordion-header" data-target="prestasi3">
+                <span><i class="fas fa-futbol"></i> Rekor Klub dan Liga</span>
+                <span class="icon fas fa-chevron-right"></span>
+            </div>
+            <div class="accordion-content" id="prestasi3">
+                <ul>
+                    <li>Pencetak Gol Terbanyak Sepanjang Masa untuk satu klub (672 gol untuk FC Barcelona).</li>
+                    <li>Pencetak Gol Terbanyak Sepanjang Masa La Liga.</li>
+                    <li>7x Copa del Rey Top Goalscorer.</li>
+                    <li>Pemain dengan Trofi Terbanyak dalam Sejarah (44 Trofi).</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">Karier Klub & Internasional</h2>
+    <div class="content-block career-timeline">
+        <div class="timeline-item">
+            <h4>FC Barcelona</h4>
+            <span>2004 - 2021</span>
+            <p>Membuat 778 penampilan, mencetak 672 gol. Memenangkan 10 gelar La Liga dan 4 Liga Champions. Menjadi ikon klub.</p>
+        </div>
+        <div class="timeline-item">
+            <h4>Paris Saint-Germain (PSG)</h4>
+            <span>2021 - 2023</span>
+            <p>Memenangkan 2 gelar Ligue 1 dan 1 Trophée des Champions. Membentuk trio penyerang bersama Neymar dan Mbappé.</p>
+        </div>
+        <div class="timeline-item">
+            <h4>Inter Miami CF</h4>
+            <span>2023 - Sekarang</span>
+            <p>Bergabung dengan MLS, membawa Inter Miami meraih Leagues Cup 2023, trofi pertama dalam sejarah klub.</p>
+        </div>
+        <div class="timeline-item">
+            <h4>Tim Nasional Argentina</h4>
+            <span>2005 - Sekarang</span>
+            <p>Kapten dan pencetak gol terbanyak sepanjang masa. Meraih Copa América 2021 dan Piala Dunia FIFA 2022.</p>
+        </div>
+    </div>
+
+    <h2 class="section-title">Gaya Bermain</h2>
+    <div class="content-block">
+        <p>Messi dikenal dengan kemampuan menggiring bola yang luar biasa, visi bermain yang tak tertandingi, kemampuan menciptakan peluang, dan penyelesaian akhir yang mematikan. Ia sering beroperasi sebagai *playmaker* dari sayap kanan atau di belakang penyerang utama, mendikte tempo permainan dan menciptakan sihir dengan kaki kirinya yang dominan.</p>
+    </div>
+
+    <a href="index.html" class="back-button">
+        <i class="fas fa-arrow-left"></i> Kembali ke Portofolio
+    </a>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const headers = document.querySelectorAll('.accordion-header');
+        
+        headers.forEach(header => {
+            header.addEventListener('click', () => {
+                const targetId = header.getAttribute('data-target');
+                const content = document.getElementById(targetId);
+                
+                // Toggle active class pada header
+                header.classList.toggle('active');
+                
+                // Toggle show class pada content untuk memperluas/menyusutkan
+                if (content.classList.contains('show')) {
+                    content.classList.remove('show');
+                } else {
+                    // Tutup semua konten lain sebelum membuka yang baru (Optional)
+                    document.querySelectorAll('.accordion-content.show').forEach(openContent => {
+                        openContent.classList.remove('show');
+                        openContent.previousElementSibling.classList.remove('active');
+                    });
+                    
+                    // Buka konten yang diklik
+                    content.classList.add('show');
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
